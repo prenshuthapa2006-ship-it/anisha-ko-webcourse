@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PeachyCode Studio — Full-Stack Web Dev Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       PEACHYCODE STUDIO — COZY PASTEL STATIONERY & STRAWBERRY-MILK THEME
+       ========================================================================= */
+    :root {
+      --bg-paper: #FFF7FA;
+      --bg-dot: #F9D5E5;
+      --surface-card: #FFFFFF;
+      --surface-soft: #FFF0F6;
+      --surface-peach: #FFF5EB;
+      --surface-lavender: #F7F1FF;
+      --surface-mint: #ECFDF5;
+      --surface-butter: #FFFBEB;
+
+      --ink-main: #4A2545;
+      --ink-muted: #845A7C;
+      --ink-soft: #B189A9;
+
+      --pink-primary: #EC4899;
+      --pink-hover: #DB2777;
+      --pink-light: #FBCFE8;
+      --peach-accent: #FB923C;
+      --lavender-accent: #A855F7;
+      --mint-accent: #10B981;
+      --butter-accent: #F59E0B;
+
+      --border-soft: #F6D0E2;
+      --border-strong: #F2A8CB;
+      --editor-bg: #FFFBFD;
+      --editor-gutter: #FDF2F8;
+
+      --shadow-card: 0 8px 24px rgba(236, 72, 153, 0.08), 0 2px 6px rgba(74, 37, 69, 0.04);
+      --shadow-btn: 0 4px 0 rgba(219, 39, 119, 0.28);
+      --shadow-soft-btn: 0 3px 0 rgba(242, 168, 203, 0.55);
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+
+      --font-heading: 'Quicksand', system-ui, -apple-system, sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-body);
+      color: var(--ink-main);
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    /* ---------- HEADER / TOPBAR ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 247, 250, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 10px 18px;
+    }
+
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .equipped-sticker-slot {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFF0F6;
+      border: 2px solid #F9A8D4;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.18);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+
+    .equipped-sticker-slot.active {
+      display: inline-flex;
+    }
+
+    .equipped-sticker-slot:hover {
+      transform: scale(1.1) rotate(-6deg);
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #F9A8D4, #FDBA74);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      line-height: 1.1;
+      color: var(--ink-main);
+    }
+
+    .brand-text p {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-soft);
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.06);
+    }
+
+    .nav-pill {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-soft);
+      color: var(--pink-primary);
+    }
+
+    .nav-pill.active {
+      background: linear-gradient(135deg, #F472B6, #FB7185);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .xp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-butter);
+      border: 2px solid #FDE68A;
+      color: #92400E;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 7px 12px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--ink-main);
+      box-shadow: var(--shadow-soft-btn);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- BUTTON STYLES ---------- */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #F472B6, #EC4899);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #EC4899, #DB2777);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: var(--ink-main);
+      border: 2px solid var(--border-soft);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-soft-btn);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+
+    .btn-mint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #34D399, #10B981);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 0 rgba(5, 150, 105, 0.3);
+    }
+
+    .btn-mint:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FFF1F2;
+      color: #BE123C;
+      border: 2px solid #FECDD3;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .btn-danger:hover {
+      background: #FFE4E6;
+    }
+
+    /* ---------- MAIN CONTAINER & VIEWS ---------- */
+    .main-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* ---------- LEARN WORKSPACE ---------- */
+    .lesson-bar {
+      background: var(--surface-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .lesson-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .module-chip {
+      background: var(--surface-lavender);
+      color: #7E22CE;
+      border: 1.5px solid #E9D5FF;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .lesson-title {
+      font-family: var(--font-heading);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .lesson-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lesson-select {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--ink-main);
+      max-width: 260px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--surface-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      padding: 12px 16px;
+      background: var(--surface-soft);
+      border-bottom: 2px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mascot-bubble {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-peach);
+      border: 2px solid #FED7AA;
+      border-radius: var(--radius-lg);
+      padding: 13px;
+    }
+
+    .mascot-avatar {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+
+    .mascot-text {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--ink-main);
+    }
+
+    .mascot-text strong {
+      color: #C2410C;
+    }
+
+    .concept-box {
+      background: var(--surface-lavender);
+      border: 1.5px dashed #D8B4FE;
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .concept-box code {
+      background: #FFFFFF;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--pink-hover);
+      border: 1px solid #F3E8FF;
+    }
+
+    .checklist-title {
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background: #FFFBFD;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      transition: all 0.2s ease;
+    }
+
+    .check-item.done {
+      background: var(--surface-mint);
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+
+    .check-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: #FFFFFF;
+    }
+
+    .check-item.done .check-dot {
+      background: var(--mint-accent);
+      border-color: var(--mint-accent);
+      color: #FFFFFF;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .code-chip {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-strong);
+      color: var(--pink-hover);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .code-chip:hover {
+      background: #FCE7F3;
+      transform: translateY(-1px);
+    }
+
+    .hint-box {
+      display: none;
+      background: var(--surface-butter);
+      border: 1.5px solid #FCD34D;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: #78350F;
+    }
+
+    .hint-box.visible {
+      display: block;
+    }
+
+    .complete-banner {
+      display: none;
+      background: linear-gradient(135deg, #ECFDF5, #FCE7F3);
+      border: 2px solid #6EE7B7;
+      border-radius: var(--radius-lg);
+      padding: 13px;
+      text-align: center;
+      flex-direction: column;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .complete-banner.visible {
+      display: flex;
+    }
+
+    .guide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ---------- CODE EDITOR PANEL ---------- */
+    .editor-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .editor-tab {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .editor-tab.active {
+      background: var(--pink-primary);
+      color: #FFFFFF;
+      border-color: var(--pink-primary);
+    }
+
+    .editor-shell {
+      display: flex;
+      background: var(--editor-bg);
+      height: 450px;
+      position: relative;
+    }
+
+    .line-numbers {
+      width: 44px;
+      padding: 14px 8px;
+      background: var(--editor-gutter);
+      border-right: 1.5px solid var(--border-soft);
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #C792A8;
+      user-select: none;
+      overflow: hidden;
+      flex-shrink: 0;
+      white-space: pre;
+    }
+
+    .code-textarea {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 14px;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--ink-main);
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+    }
+
+    /* ---------- PREVIEW PANEL ---------- */
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .b-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .url-pill {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-stage {
+      height: 450px;
+      background: #FFFFFF;
+      position: relative;
+      overflow: auto;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #FFFFFF;
+    }
+
+    .special-preview {
+      padding: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 100%;
+      background: #FFFBFD;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .status-ok {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .status-err {
+      background: #FFE4E6;
+      color: #BE123C;
+    }
+
+    .sim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-soft);
+    }
+
+    .sim-table th, .sim-table td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid #FCE7F3;
+    }
+
+    .sim-table th {
+      background: var(--surface-soft);
+      font-family: var(--font-heading);
+      color: var(--ink-main);
+    }
+
+    /* ---------- COURSE MAP VIEW ---------- */
+    .map-hero {
+      background: linear-gradient(135deg, #FCE7F3, #FFEDD5, #F3E8FF);
+      border: 2px solid #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .map-hero h2 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .progress-pill-wrap {
+      min-width: 230px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-soft);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #F472B6, #FB923C, #A855F7);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .module-card {
+      background: var(--surface-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .module-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .module-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .module-lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .map-lesson-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: #FFFBFD;
+      border: 1.5px solid var(--border-soft);
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .map-lesson-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--pink-primary);
+      transform: translateX(2px);
+    }
+
+    .map-lesson-btn.completed {
+      background: var(--surface-mint);
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+
+    .map-lesson-btn.current {
+      border-color: var(--pink-primary);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.14);
+    }
+
+    /* ---------- SANDBOX VIEW ---------- */
+    .sandbox-bar {
+      background: var(--surface-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .sandbox-editor-shell {
+      height: 520px;
+    }
+
+    .sandbox-preview-stage {
+      height: 520px;
+    }
+
+    /* ---------- MODALS ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 37, 69, 0.42);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border: 3px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 24px 60px rgba(74, 37, 69, 0.25);
+      width: 100%;
+      max-width: 680px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      background: var(--surface-soft);
+      border-bottom: 2px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-soft);
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .modal-close:hover {
+      background: #FCE7F3;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stickers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .sticker-card {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px 12px;
+      text-align: center;
+      background: #FFFBFD;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .sticker-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(236, 72, 153, 0.12);
+    }
+
+    .sticker-card.unlocked {
+      border-style: solid;
+      border-color: #F472B6;
+      background: linear-gradient(180deg, #FFFFFF, #FFF0F6);
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.12);
+    }
+
+    .sticker-card.selected-stamp {
+      border-color: #A855F7;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
+    }
+
+    .sticker-card.locked .sticker-art-wrap {
+      filter: grayscale(0.85) opacity(0.5);
+    }
+
+    .sticker-art-wrap {
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 8px rgba(236, 72, 153, 0.18));
+      transition: transform 0.2s ease;
+    }
+
+    .sticker-card.unlocked:hover .sticker-art-wrap {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .sticker-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sticker-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #FCE7F3;
+      border: 1.5px solid #F9A8D4;
+    }
+
+    .sticker-dot.done {
+      background: #EC4899;
+      border-color: #DB2777;
+    }
+
+    .sticker-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .sticker-mini-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.72rem;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      color: var(--ink-main);
+    }
+
+    .sticker-mini-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--pink-primary);
+      color: var(--pink-hover);
+    }
+
+    .sticker-mini-btn.active {
+      background: linear-gradient(135deg, #F472B6, #EC4899);
+      border-color: #EC4899;
+      color: #FFFFFF;
+    }
+
+    .sticker-board-wrap {
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      background: #FFF7FA;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sticker-board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sticker-board {
+      position: relative;
+      height: 170px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      background-color: #FFFFFF;
+      background-image: radial-gradient(#F9D5E5 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      border: 2px dashed #F9A8D4;
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+    }
+
+    .sticker-board-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      pointer-events: none;
+    }
+
+    .placed-sticker {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      margin-left: -28px;
+      margin-top: -28px;
+      cursor: pointer;
+      filter: drop-shadow(0 4px 6px rgba(74, 37, 69, 0.16));
+      transition: transform 0.15s ease;
+    }
+
+    .placed-sticker:hover {
+      transform: scale(1.16) !important;
+    }
+
+    .cheat-section {
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      background: #FFFBFD;
+    }
+
+    .cheat-section h4 {
+      font-family: var(--font-heading);
+      color: var(--pink-hover);
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+    }
+
+    .cheat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-top: 1px dashed #FCE7F3;
+      flex-wrap: wrap;
+    }
+
+    .cheat-item:first-of-type {
+      border-top: none;
+    }
+
+    .cheat-code {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      background: var(--surface-soft);
+      padding: 4px 8px;
+      border-radius: 8px;
+      color: var(--ink-main);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      background: #FFFBFD;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--pink-primary);
+    }
+
+    /* ---------- TOAST & CONFETTI ---------- */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #FFFFFF;
+      border: 2px solid var(--pink-light);
+      border-left: 6px solid var(--pink-primary);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: 0 12px 30px rgba(74, 37, 69, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 320px;
+      animation: slideIn 0.25s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 180;
+    }
+
+    /* ---------- RESPONSIVE BREAKPOINTS ---------- */
+    @media (max-width: 1120px) {
+      .workspace-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .guide-panel {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .workspace-grid,
+      .sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+      .editor-shell,
+      .preview-stage,
+      .sandbox-editor-shell,
+      .sandbox-preview-stage {
+        height: 360px;
+      }
+      .topbar-inner {
+        justify-content: center;
+      }
+      .lesson-select {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+  <!-- =======================================================================
+       TOP NAVIGATION HEADER
+       ======================================================================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="20" r="12" fill="#FFF7FA" />
+            <path d="M18 8C19 4 24 3 26 5C24 8 21 9 18 8Z" fill="#34D399" />
+            <path d="M18 8C16 4 12 3 10 5C12 8 15 9 18 8Z" fill="#6EE7B7" />
+            <circle cx="13.5" cy="19.5" r="1.8" fill="#4A2545" />
+            <circle cx="22.5" cy="19.5" r="1.8" fill="#4A2545" />
+            <path d="M15.5 23.5C16.8 25 19.2 25 20.5 23.5" stroke="#EC4899" stroke-width="2" stroke-linecap="round" />
+            <circle cx="10.5" cy="22" r="2" fill="#F9A8D4" opacity="0.7" />
+            <circle cx="25.5" cy="22" r="2" fill="#F9A8D4" opacity="0.7" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>PeachyCode Studio</h1>
+          <p id="welcome-subtitle">Full-Stack Coding Made Cozy &amp; Fun</p>
+        </div>
+        <button type="button" class="equipped-sticker-slot" id="equipped-sticker-slot" title="Your Equipped Sticker — click to open Sticker Book" aria-label="Equipped sticker"></button>
+      </div>
+
+      <nav class="nav-pills" aria-label="Primary views">
+        <button type="button" class="nav-pill active" data-view="learn" id="nav-learn">✨ Learn</button>
+        <button type="button" class="nav-pill" data-view="map" id="nav-map">🗺️ Course Map</button>
+        <button type="button" class="nav-pill" data-view="sandbox" id="nav-sandbox">🎨 Free Sandbox</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="xp-badge" id="xp-display" title="Your Experience Points">⭐ 0 XP</div>
+        <button type="button" class="icon-btn" id="open-stickers-btn">🎀 Stickers (<span id="sticker-count">0</span>/6)</button>
+        <button type="button" class="icon-btn" id="open-cheat-btn">📖 Cheat Sheet</button>
+        <button type="button" class="icon-btn" id="open-save-btn">💾 Save / Sync</button>
+        <button type="button" class="icon-btn" id="toggle-sound-btn" aria-label="Toggle sound effects">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN CONTENT AREA
+       ======================================================================= -->
+  <main class="main-wrap">
+    <!-- ==================== VIEW 1: LEARN WORKSPACE ==================== -->
+    <section class="view-section active" id="view-learn">
+      <div class="lesson-bar">
+        <div class="lesson-meta">
+          <span class="module-chip" id="lesson-module-badge">Module 1</span>
+          <h2 class="lesson-title" id="lesson-heading">1. Your First Headline</h2>
+        </div>
+        <div class="lesson-controls">
+          <button type="button" class="btn-secondary" id="prev-lesson-btn">← Prev</button>
+          <select class="lesson-select" id="lesson-dropdown" aria-label="Jump to lesson"></select>
+          <button type="button" class="btn-secondary" id="next-lesson-btn">Next →</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left Panel: Peachy's Guide & Live Mission Checklist -->
+        <aside class="panel-card guide-panel">
+          <div class="panel-header">
+            <span class="panel-title">🍑 Peachy's Cozy Guide</span>
+            <span class="module-chip" id="lesson-xp-pill">+50 XP</span>
+          </div>
+          <div class="guide-body">
+            <div class="mascot-bubble">
+              <svg class="mascot-avatar" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="36" r="24" fill="#FFD1DC" stroke="#F472B6" stroke-width="2.5" />
+                <path d="M32 12C35 5 44 4 47 8C44 13 38 14 32 12Z" fill="#34D399" stroke="#059669" stroke-width="1.8" />
+                <path d="M32 12C29 5 20 4 17 8C20 13 26 14 32 12Z" fill="#6EE7B7" stroke="#059669" stroke-width="1.8" />
+                <circle cx="23" cy="35" r="3" fill="#4A2545" />
+                <circle cx="41" cy="35" r="3" fill="#4A2545" />
+                <circle cx="24" cy="34" r="1" fill="#FFFFFF" />
+                <circle cx="42" cy="34" r="1" fill="#FFFFFF" />
+                <ellipse cx="17" cy="40" rx="4" ry="2.4" fill="#F472B6" opacity="0.55" />
+                <ellipse cx="47" cy="40" rx="4" ry="2.4" fill="#F472B6" opacity="0.55" />
+                <path d="M27 42C29.5 45.5 34.5 45.5 37 42" stroke="#4A2545" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+              <div class="mascot-text" id="lesson-story"></div>
+            </div>
+
+            <div class="concept-box" id="lesson-concept"></div>
+
+            <div>
+              <div class="checklist-title">
+                <span>🎯 Mission Checklist</span>
+                <span id="checklist-progress">0 / 0</span>
+              </div>
+              <ul class="checklist" id="lesson-checklist"></ul>
+            </div>
+
+            <div>
+              <div class="checklist-title">
+                <span>✨ Tap to Quick-Insert Code</span>
+              </div>
+              <div class="chips-wrap" id="quick-chips"></div>
+            </div>
+
+            <div class="hint-box" id="lesson-hint-box"></div>
+
+            <div class="complete-banner" id="lesson-complete-banner">
+              <div style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: #065F46;">
+                🎉 Yay!! Lesson Complete!
+              </div>
+              <div style="font-size: 0.84rem; color: #047857;">
+                You nailed every step! Ready for the next cozy challenge?
+              </div>
+              <button type="button" class="btn-mint" id="banner-next-btn">Next Lesson →</button>
+            </div>
+
+            <div class="guide-actions">
+              <button type="button" class="btn-secondary" id="hint-btn">💡 Hint</button>
+              <button type="button" class="btn-secondary" id="solution-btn">🪄 Show Solution</button>
+              <button type="button" class="btn-secondary" id="reset-lesson-btn">↺ Reset</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Middle Panel: Code Editor -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <div class="editor-tabs" id="lesson-editor-tabs"></div>
+            <span style="font-size: 0.74rem; color: var(--ink-muted); font-weight: 700;">Auto-saves ✨</span>
+          </div>
+          <div class="editor-shell">
+            <div class="line-numbers" id="lesson-line-numbers">1</div>
+            <textarea
+              class="code-textarea"
+              id="lesson-code-input"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-label="Lesson code editor"
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- Right Panel: Live Preview / Interactive Simulator -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <div class="browser-dots" aria-hidden="true">
+              <span class="b-dot" style="background:#FB7185;"></span>
+              <span class="b-dot" style="background:#FBBF24;"></span>
+              <span class="b-dot" style="background:#34D399;"></span>
+            </div>
+            <div class="url-pill" id="preview-url-bar">peachycode.studio/preview</div>
+            <button type="button" class="btn-secondary" id="refresh-preview-btn" style="padding: 4px 10px; font-size: 0.75rem;">↻ Run</button>
+          </div>
+          <div class="preview-stage">
+            <iframe class="preview-iframe" id="lesson-preview-iframe" title="Live lesson preview"></iframe>
+            <div class="special-preview" id="lesson-special-preview"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: COURSE MAP ==================== -->
+    <section class="view-section" id="view-map">
+      <div class="map-hero">
+        <div>
+          <h2>🌸 Full-Stack Journey Map</h2>
+          <p style="font-size: 0.94rem; color: var(--ink-muted); font-weight: 600;">
+            6 cozy modules from zero coding to HTML, CSS, JavaScript, APIs, Databases, SEO &amp; GitHub Launch! Jump into any lesson anytime.
+          </p>
+        </div>
+        <div class="progress-pill-wrap">
+          <div style="display:flex; justify-content:space-between; font-family:var(--font-heading); font-weight:700; font-size:0.88rem;">
+            <span>Course Progress</span>
+            <span id="map-progress-text">0 / 18 Lessons</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="map-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modules-grid" id="course-map-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: FREE SANDBOX ==================== -->
+    <section class="view-section" id="view-sandbox">
+      <div class="sandbox-bar">
+        <div>
+          <h2 style="font-family: var(--font-heading); font-size: 1.2rem;">🎨 Free Creative Sandbox</h2>
+          <p style="font-size: 0.84rem; color: var(--ink-muted); font-weight: 600;">
+            Build your own dream website and download it as an <code>index.html</code> file ready for GitHub Pages!
+          </p>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <select class="lesson-select" id="sandbox-template-select" aria-label="Choose sandbox template">
+            <option value="bio">💖 Link-in-Bio Card</option>
+            <option value="cafe">🧋 Boba Cafe Menu</option>
+            <option value="mood">🌈 Interactive Mood Board</option>
+            <option value="blank">📄 Blank Canvas</option>
+          </select>
+          <button type="button" class="btn-secondary" id="load-template-btn">Load Template</button>
+          <button type="button" class="btn-primary" id="download-sandbox-btn">⬇ Download index.html</button>
+        </div>
+      </div>
+
+      <div class="sandbox-grid">
+        <section class="panel-card">
+          <div class="panel-header">
+            <div class="editor-tabs" id="sandbox-tabs">
+              <button type="button" class="editor-tab active" data-stab="html">index.html</button>
+              <button type="button" class="editor-tab" data-stab="css">style.css</button>
+              <button type="button" class="editor-tab" data-stab="js">script.js</button>
+            </div>
+            <span style="font-size: 0.74rem; color: var(--ink-muted); font-weight: 700;">Live Playground ✨</span>
+          </div>
+          <div class="editor-shell sandbox-editor-shell">
+            <div class="line-numbers" id="sandbox-line-numbers">1</div>
+            <textarea
+              class="code-textarea"
+              id="sandbox-code-input"
+              spellcheck="false"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              aria-label="Sandbox code editor"
+            ></textarea>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-header">
+            <div class="browser-dots" aria-hidden="true">
+              <span class="b-dot" style="background:#FB7185;"></span>
+              <span class="b-dot" style="background:#FBBF24;"></span>
+              <span class="b-dot" style="background:#34D399;"></span>
+            </div>
+            <div class="url-pill">my-peachy-website.github.io</div>
+            <button type="button" class="btn-secondary" id="refresh-sandbox-btn" style="padding: 4px 10px; font-size: 0.75rem;">↻ Run</button>
+          </div>
+          <div class="preview-stage sandbox-preview-stage">
+            <iframe class="preview-iframe" id="sandbox-preview-iframe" title="Sandbox live preview"></iframe>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       MODAL 1: STICKER BOOK
+       ======================================================================= -->
+  <div class="modal-backdrop" id="stickers-modal" role="dialog" aria-modal="true" aria-labelledby="stickers-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="stickers-modal-title">🎀 My Coding Sticker Book</h3>
+        <button type="button" class="modal-close" data-close="stickers-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.88rem; color: var(--ink-muted);">
+          Complete all 3 lessons in any module to unlock its cute pastel sticker! Wear unlocked stickers on your header or stamp them onto your cozy notebook below.
+        </p>
+        <div class="stickers-grid" id="stickers-grid"></div>
+
+        <div class="sticker-board-wrap">
+          <div class="sticker-board-head">
+            <div>
+              <div style="font-family: var(--font-heading); font-weight: 700; font-size: 0.94rem;">📓 My Pastel Sticker Notebook</div>
+              <div id="selected-stamp-label" style="font-size: 0.78rem; color: var(--ink-muted);">Tap anywhere below to stamp your selected sticker! Tap a placed sticker to peel it off.</div>
+            </div>
+            <button type="button" class="btn-secondary" id="clear-sticker-board-btn" style="padding: 5px 12px; font-size: 0.76rem;">✨ Clear Board</button>
+          </div>
+          <div class="sticker-board" id="sticker-board" title="Click or tap anywhere to place your selected sticker"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: BEGINNER CHEAT SHEET
+       ======================================================================= -->
+  <div class="modal-backdrop" id="cheat-modal" role="dialog" aria-modal="true" aria-labelledby="cheat-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="cheat-modal-title">📖 Cozy Beginner Cheat Sheet</h3>
+        <button type="button" class="modal-close" data-close="cheat-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="cheat-sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: SAVE & TRANSFER PROGRESS (GITHUB PAGES READY)
+       ======================================================================= -->
+  <div class="modal-backdrop" id="save-modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="save-modal-title">💾 Save &amp; Sync Progress</h3>
+        <button type="button" class="modal-close" data-close="save-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: var(--surface-mint); border: 1.5px solid #6EE7B7; border-radius: var(--radius-md); padding: 12px; font-size: 0.86rem; color: #065F46;">
+          ✅ <strong>Auto-Save is ON!</strong> Your progress, XP, stickers, and Sandbox code save automatically in this browser—even if you close the tab and come back tomorrow via your GitHub link!
+        </div>
+
+        <div>
+          <label for="learner-name-input" style="display:block; font-family:var(--font-heading); font-weight:700; margin-bottom:6px; font-size:0.9rem;">
+            🌷 Your Nickname (Optional)
+          </label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="learner-name-input" class="input-field" placeholder="e.g., Chloe, Mia, Bestie..." maxlength="36" />
+            <button type="button" class="btn-primary" id="save-name-btn">Save</button>
+          </div>
+        </div>
+
+        <div style="border-top: 1.5px dashed var(--border-soft); padding-top: 14px;">
+          <h4 style="font-family:var(--font-heading); margin-bottom:6px;">📱 Switching Between Phone &amp; Laptop?</h4>
+          <p style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 10px;">
+            Copy your magic Progress Code and paste it on another device to bring all your completed lessons and stickers with you!
+          </p>
+          <button type="button" class="btn-secondary" id="copy-progress-code-btn">📋 Copy My Progress Code</button>
+
+          <div style="margin-top: 12px; display:flex; flex-direction:column; gap:8px;">
+            <textarea id="paste-progress-input" class="input-field" rows="3" placeholder="Paste a Progress Code here to restore..."></textarea>
+            <button type="button" class="btn-mint" id="restore-progress-btn">✨ Restore Progress</button>
+          </div>
+        </div>
+
+        <div style="border-top: 1.5px dashed var(--border-soft); padding-top: 14px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+          <span style="font-size: 0.82rem; color: var(--ink-muted);">Want a fresh start?</span>
+          <div id="reset-all-wrap" style="display:flex; gap:8px; align-items:center;">
+            <button type="button" class="btn-danger" id="ask-reset-all-btn">🗑 Reset All Progress</button>
+            <button type="button" class="btn-danger" id="confirm-reset-all-btn" style="display:none; background:#BE123C; color:#FFFFFF;">Yes, Reset Everything</button>
+            <button type="button" class="btn-secondary" id="cancel-reset-all-btn" style="display:none;">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       APPLICATION SCRIPT (100% VANILLA JS, ZERO EXTERNAL DEPENDENCIES)
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'peachycode_studio_v2';
+
+      /* =====================================================================
+         1. MODULES & STICKERS METADATA
+         ===================================================================== */
+      const MODULES = [
+        {
+          id: 1,
+          title: 'HTML Basics',
+          subtitle: 'The Skeleton of Every Website',
+          icon: '🍓',
+          bg: '#FFE4E6',
+          stickerName: 'Strawberry Builder',
+          stickerColor: '#FB7185'
+        },
+        {
+          id: 2,
+          title: 'CSS Styling',
+          subtitle: 'Dress Up Your Website in Pastels',
+          icon: '🎀',
+          bg: '#FCE7F3',
+          stickerName: 'Pastel Stylist',
+          stickerColor: '#EC4899'
+        },
+        {
+          id: 3,
+          title: 'JavaScript Magic',
+          subtitle: 'Make Buttons & Counters Interactive',
+          icon: '✨',
+          bg: '#FEF3C7',
+          stickerName: 'Sparkle Coder',
+          stickerColor: '#F59E0B'
+        },
+        {
+          id: 4,
+          title: 'Backend & APIs',
+          subtitle: 'JSON Data, Fetch & Server Routes',
+          icon: '🧋',
+          bg: '#F3E8FF',
+          stickerName: 'API Barista',
+          stickerColor: '#A855F7'
+        },
+        {
+          id: 5,
+          title: 'Databases & Login',
+          subtitle: 'SQL Tables & User Authentication',
+          icon: '🔐',
+          bg: '#D1FAE5',
+          stickerName: 'Vault Keeper',
+          stickerColor: '#10B981'
+        },
+        {
+          id: 6,
+          title: 'SEO, Social & Launch',
+          subtitle: 'Google Snippets, Share Cards & GitHub',
+          icon: '🚀',
+          bg: '#FFEDD5',
+          stickerName: 'Launch Queen',
+          stickerColor: '#FB923C'
+        }
+      ];
+
+      /* Custom die-cut kawaii SVG stickers (crisp across all browsers & OSes) */
+      const STICKER_SVGS = {
+        welcome: '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">'
+          + '<circle cx="32" cy="34" r="26" fill="#FFFFFF"/>'
+          + '<circle cx="32" cy="34" r="22" fill="#FFD1DC" stroke="#F472B6" stroke-width="2.5"/>'
+          + '<path d="M32 12C35 6 43 5 46 9C43 13 37 14 32 12Z" fill="#34D399" stroke="#059669" stroke-width="1.6"/>'
+          + '<path d="M32 12C29 6 21 5 18 9C21 13 27 14 32 12Z" fill="#6EE7B7" stroke="#059669" stroke-width="1.6"/>'
+          + '<circle cx="24" cy="33" r="2.6" fill="#4A2545"/><circle cx="40" cy="33" r="2.6" fill="#4A2545"/>'
+          + '<ellipse cx="19" cy="38" rx="3.4" ry="2" fill="#F472B6" opacity="0.55"/>'
+          + '<ellipse cx="45" cy="38" rx="3.4" ry="2" fill="#F472B6" opacity="0.55"/>'
+          + '<path d="M27.5 39.5C29.8 42.5 34.2 42.5 36.5 39.5" stroke="#4A2545" stroke-width="2.3" stroke-linecap="round"/>'
+          + '</svg>',
+        1: '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">'
+          + '<circle cx="32" cy="32" r="29" fill="#FFFFFF"/>'
+          + '<circle cx="32" cy="32" r="25" fill="#FFE4E6" stroke="#FB7185" stroke-width="2.5"/>'
+          + '<path d="M32 51C22 48 16 37 18 27C20 19 26 17 32 18C38 17 44 19 46 27C48 37 42 48 32 51Z" fill="#FB7185" stroke="#E11D48" stroke-width="2"/>'
+          + '<path d="M32 19C35 13 41 13 43 16C39 20 35 20 32 19Z" fill="#34D399"/>'
+          + '<path d="M32 19C29 13 23 13 21 16C25 20 29 20 32 19Z" fill="#6EE7B7"/>'
+          + '<circle cx="26.5" cy="32" r="2.2" fill="#4A2545"/><circle cx="37.5" cy="32" r="2.2" fill="#4A2545"/>'
+          + '<path d="M29 37C30.8 39 33.2 39 35 37" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>'
+          + '<circle cx="23" cy="39" r="1.3" fill="#FECDD3"/><circle cx="41" cy="39" r="1.3" fill="#FECDD3"/>'
+          + '</svg>',
+        2: '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">'
+          + '<circle cx="32" cy="32" r="29" fill="#FFFFFF"/>'
+          + '<circle cx="32" cy="32" r="25" fill="#FCE7F3" stroke="#EC4899" stroke-width="2.5"/>'
+          + '<path d="M30 31L15 21C13 27 14 35 18 39L30 33Z" fill="#F472B6" stroke="#DB2777" stroke-width="2" stroke-linejoin="round"/>'
+          + '<path d="M34 31L49 21C51 27 50 35 46 39L34 33Z" fill="#F472B6" stroke="#DB2777" stroke-width="2" stroke-linejoin="round"/>'
+          + '<path d="M29 35L22 48L28 45L31 36Z" fill="#F9A8D4" stroke="#DB2777" stroke-width="1.6"/>'
+          + '<path d="M35 35L42 48L36 45L33 36Z" fill="#F9A8D4" stroke="#DB2777" stroke-width="1.6"/>'
+          + '<circle cx="32" cy="32" r="6" fill="#EC4899" stroke="#BE185D" stroke-width="2"/>'
+          + '<circle cx="32" cy="32" r="2" fill="#FFF0F6"/>'
+          + '</svg>',
+        3: '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">'
+          + '<circle cx="32" cy="32" r="29" fill="#FFFFFF"/>'
+          + '<circle cx="32" cy="32" r="25" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2.5"/>'
+          + '<path d="M32 13L37.2 24.4L49.6 25.8L40.4 34.2L42.8 46.6L32 40.4L21.2 46.6L23.6 34.2L14.4 25.8L26.8 24.4L32 13Z" fill="#FBBF24" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>'
+          + '<circle cx="27.5" cy="31" r="2.1" fill="#4A2545"/><circle cx="36.5" cy="31" r="2.1" fill="#4A2545"/>'
+          + '<path d="M29.5 35.5C31 37.2 33 37.2 34.5 35.5" stroke="#4A2545" stroke-width="2" stroke-linecap="round"/>'
+          + '</svg>',
+        4: '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">'
+          + '<circle cx="32" cy="32" r="29" fill="#FFFFFF"/>'
+          + '<circle cx="32" cy="32" r="25" fill="#F3E8FF" stroke="#A855F7" stroke-width="2.5"/>'
+          + '<rect x="29.5" y="12" width="5" height="12" rx="2" fill="#EC4899"/>'
+          + '<path d="M21 24H43L40 48C39.6 50 38 51 36 51H28C26 51 24.4 50 24 48L21 24Z" fill="#E9D5FF" stroke="#9333EA" stroke-width="2"/>'
+          + '<rect x="19" y="21" width="26" height="5" rx="2.5" fill="#C084FC" stroke="#9333EA" stroke-width="1.8"/>'
+          + '<circle cx="27.5" cy="33" r="2" fill="#4A2545"/><circle cx="36.5" cy="33" r="2" fill="#4A2545"/>'
+          + '<path d="M29.5 37C31 38.5 33 38.5 34.5 37" stroke="#4A2545" stroke-width="1.8" stroke-linecap="round"/>'
+          + '<circle cx="27" cy="45" r="2.3" fill="#4A2545"/><circle cx="32.5" cy="46" r="2.3" fill="#4A2545"/><circle cx="37.5" cy="44.5" r="2.3" fill="#4A2545"/>'
+          + '</svg>',
+        5: '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">'
+          + '<circle cx="32" cy="32" r="29" fill="#FFFFFF"/>'
+          + '<circle cx="32" cy="32" r="25" fill="#D1FAE5" stroke="#10B981" stroke-width="2.5"/>'
+          + '<path d="M24 29V23C24 18.6 27.6 15 32 15C36.4 15 40 18.6 40 23V29" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/>'
+          + '<rect x="19" y="28" width="26" height="21" rx="7" fill="#34D399" stroke="#059669" stroke-width="2"/>'
+          + '<circle cx="32" cy="37" r="3" fill="#FFFFFF"/>'
+          + '<path d="M32 39V44" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>'
+          + '</svg>',
+        6: '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">'
+          + '<circle cx="32" cy="32" r="29" fill="#FFFFFF"/>'
+          + '<circle cx="32" cy="32" r="25" fill="#FFEDD5" stroke="#FB923C" stroke-width="2.5"/>'
+          + '<path d="M32 14C39 20 42 29 40 41H24C22 29 25 20 32 14Z" fill="#FFF7FA" stroke="#EA580C" stroke-width="2" stroke-linejoin="round"/>'
+          + '<path d="M24 34L17 42H24V34Z" fill="#F472B6" stroke="#DB2777" stroke-width="1.6" stroke-linejoin="round"/>'
+          + '<path d="M40 34L47 42H40V34Z" fill="#F472B6" stroke="#DB2777" stroke-width="1.6" stroke-linejoin="round"/>'
+          + '<circle cx="32" cy="28" r="5" fill="#FBCFE8" stroke="#EC4899" stroke-width="2"/>'
+          + '<path d="M28 42C29 47 31 50 32 51C33 50 35 47 36 42H28Z" fill="#FBBF24"/>'
+          + '</svg>'
+      };
+
+      /* =====================================================================
+         2. HELPER FUNCTIONS FOR VALIDATION & SAFETY
+         ===================================================================== */
+      function extractMetaContent(html, attrName, attrVal) {
+        const metaTags = String(html || '').match(/<meta\b[^>]*>/gi) || [];
+        const attrRegex = new RegExp('\\b' + attrName + '\\s*=\\s*["\']' + attrVal + '["\']', 'i');
+        for (let i = 0; i < metaTags.length; i++) {
+          const tag = metaTags[i];
+          if (attrRegex.test(tag)) {
+            const contentMatch = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
+            if (contentMatch) return contentMatch[1].trim();
+          }
+        }
+        return '';
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escapeScriptClose(str) {
+        return String(str || '').replace(/<\/script/gi, '<\\/script');
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUtf8(b64) {
+        const binary = atob(b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      function buildPreviewSrcdoc(html, css, js) {
+        const safeCss = String(css || '').replace(/<\/style/gi, '<\\/style');
+        const encodedJs = JSON.stringify(String(js || ''))
+          .replace(/<\/script/gi, '<\\/script')
+          .replace(/\u2028/g, '\\u2028')
+          .replace(/\u2029/g, '\\u2029');
+        const openTag = '<' + 'script>';
+        const closeTag = '<' + '/script>';
+        return [
+          '<!DOCTYPE html>',
+          '<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">',
+          '<style>',
+          'body{font-family:Nunito,Quicksand,system-ui,sans-serif;color:#4A2545;margin:0;padding:18px;box-sizing:border-box;background:#FFFFFF;}',
+          safeCss,
+          '</style>',
+          openTag,
+          'window.onerror=function(){return true;};',
+          'window.addEventListener("DOMContentLoaded",function(){',
+          '  try{',
+          '    var runUserCode=new Function(' + encodedJs + ');',
+          '    runUserCode();',
+          '  }catch(err){',
+          '    var box=document.getElementById("__preview_err");',
+          '    if(!box){',
+          '      box=document.createElement("div");',
+          '      box.id="__preview_err";',
+          '      box.style.cssText="margin-top:12px;padding:8px 12px;border-radius:10px;background:#FFF1F2;border:1px solid #FDA4AF;color:#BE123C;font-size:12px;font-family:monospace;";',
+          '      document.body.appendChild(box);',
+          '    }',
+          '    box.textContent="JS Note: "+err.message;',
+          '  }',
+          '});',
+          closeTag,
+          '</head><body>',
+          String(html || ''),
+          '</body></html>'
+        ].join('\n');
+      }
+
+      /* =====================================================================
+         3. FULL 18-LESSON CURRICULUM (6 MODULES)
+         ===================================================================== */
+      const LESSONS = [
+        /* -------------------- MODULE 1: HTML BASICS -------------------- */
+        {
+          id: 1,
+          moduleId: 1,
+          title: 'Your First Headline',
+          xp: 50,
+          urlBar: 'peachy.site/welcome.html',
+          tabs: ['html'],
+          story: 'Hi bestie! Welcome to <strong>HTML</strong>—the building blocks of every website. Think of tags like cute sticker labels: <code>&lt;h1&gt;</code> is your big title and <code>&lt;p&gt;</code> is a cozy paragraph!',
+          concept: 'Tags come in pairs: an opening tag <code>&lt;h1&gt;</code> and a closing tag <code>&lt;/h1&gt;</code> with a slash.',
+          hint: 'Type <h1>Welcome to Matcha Cloud</h1> on line 1, then <p>My very first website!</p> on line 2.',
+          chips: ['<h1>My Cozy Page</h1>', '<p>Hello world!</p>'],
+          starter: {
+            html: '<!-- Write your big title and a cute intro below! -->\n',
+            css: 'body { background: #FFF7FA; text-align: center; padding-top: 40px; } h1 { color: #EC4899; }'
+          },
+          solution: {
+            html: '<h1>Welcome to Matcha Cloud</h1>\n<p>This is my very first website made with love!</p>'
+          },
+          checks: [
+            { label: 'Add a big heading using <h1>...</h1>', test: c => /<h1[^>]*>[^<]{2,}<\/h1>/i.test(c.html) },
+            { label: 'Add a paragraph using <p>...</p>', test: c => /<p[^>]*>[^<]{2,}<\/p>/i.test(c.html) }
+          ]
+        },
+        {
+          id: 2,
+          moduleId: 1,
+          title: 'Links & Buttons',
+          xp: 50,
+          urlBar: 'peachy.site/links.html',
+          tabs: ['html'],
+          story: 'Every creator page needs clickable links and cute buttons! An <strong>anchor tag</strong> <code>&lt;a&gt;</code> links to another page, and <code>&lt;button&gt;</code> creates a clickable button.',
+          concept: 'Inside <code>&lt;a href="https://..."&gt;</code>, the <code>href</code> tells the browser where the link goes.',
+          hint: 'Add <a href="https://instagram.com">My Instagram</a> and <button>Follow Me</button>.',
+          chips: ['<a href="https://instagram.com">Follow my IG</a>', '<button>Say Hi!</button>'],
+          starter: {
+            html: '<h2>Let us connect! 💌</h2>\n<!-- Add a link <a> and a <button> below -->\n',
+            css: 'body{background:#FFF5EB;text-align:center;padding-top:32px;} a{display:inline-block;margin:10px;color:#EC4899;font-weight:700;} button{background:#EC4899;color:white;border:none;padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer;}'
+          },
+          solution: {
+            html: '<h2>Let us connect! 💌</h2>\n<a href="https://instagram.com" target="_blank">Visit my Instagram</a>\n<br />\n<button>Send a Virtual Hug</button>'
+          },
+          checks: [
+            { label: 'Create a link with <a href="...">...</a>', test: c => /<a\b[^>]*href\s*=\s*["'][^"']+["'][^>]*>[^<]+<\/a>/i.test(c.html) },
+            { label: 'Create a button with <button>...</button>', test: c => /<button[^>]*>[^<]+<\/button>/i.test(c.html) }
+          ]
+        },
+        {
+          id: 3,
+          moduleId: 1,
+          title: 'Cute Lists & Photos',
+          xp: 60,
+          urlBar: 'peachy.site/favorites.html',
+          tabs: ['html'],
+          story: 'Let us make a cute "My Favorites" list and add a picture! <code>&lt;ul&gt;</code> means Unordered List, <code>&lt;li&gt;</code> is each List Item, and <code>&lt;img&gt;</code> displays an image.',
+          concept: '<code>&lt;img src="..." alt="..." /&gt;</code> is self-closing! Always add <code>alt</code> text describing the photo.',
+          hint: 'Wrap two <li> items inside <ul>...</ul> and add an <img src="https://placehold.co/240x120/fbcfe8/9d174d?text=Boba+Time" alt="Boba" />.',
+          chips: ['<ul>\n  <li>Iced Matcha</li>\n  <li>Strawberry Milk</li>\n</ul>', '<img src="https://placehold.co/240x120/fbcfe8/9d174d?text=Boba+Time" alt="Boba drink" />'],
+          starter: {
+            html: '<h2>My Cozy Favorites 🌸</h2>\n<!-- Add a <ul> with at least 2 <li> items, plus an <img> -->\n',
+            css: 'body{background:#FFF7FA;} ul{background:#FFFFFF;padding:16px 32px;border-radius:16px;border:2px solid #FBCFE8;} img{border-radius:16px;margin-top:12px;max-width:100%;}'
+          },
+          solution: {
+            html: '<h2>My Cozy Favorites 🌸</h2>\n<ul>\n  <li>Iced Strawberry Matcha</li>\n  <li>Pastel Stationery</li>\n</ul>\n<img src="https://placehold.co/260x120/fbcfe8/9d174d?text=Strawberry+Matcha" alt="Strawberry Matcha" />'
+          },
+          checks: [
+            { label: 'Add a <ul> list with at least 2 <li> items', test: c => /<ul[^>]*>[\s\S]*<\/ul>/i.test(c.html) && (c.html.match(/<li[^>]*>[^<]+<\/li>/gi) || []).length >= 2 },
+            { label: 'Add an <img> tag with src="..." and alt="..."', test: c => /<img\b[^>]*src\s*=\s*["'][^"']+["'][^>]*>/i.test(c.html) && /<img\b[^>]*alt\s*=\s*["'][^"']+["'][^>]*>/i.test(c.html) }
+          ]
+        },
+
+        /* -------------------- MODULE 2: CSS STYLING -------------------- */
+        {
+          id: 4,
+          moduleId: 2,
+          title: 'Colors & Fonts',
+          xp: 60,
+          urlBar: 'peachy.site/colors.css',
+          tabs: ['css', 'html'],
+          story: 'Time for a makeover! <strong>CSS</strong> is the outfit and makeup of your website. Let us give this plain card a dreamy pastel background and pretty colored text!',
+          concept: 'In CSS, write a selector like <code>.card { ... }</code>, then properties like <code>background: #FCE7F3;</code> and <code>color: #831843;</code>.',
+          hint: 'Inside .card { }, add background: #FCE7F3; and color: #9D174D; and font-family: Georgia, serif;.',
+          chips: ['background: #FCE7F3;', 'color: #9D174D;', 'font-family: cursive;'],
+          starter: {
+            html: '<div class="card">\n  <h2>Strawberry Diary 🍓</h2>\n  <p>Dress me up with pretty CSS colors!</p>\n</div>',
+            css: '.card {\n  padding: 24px;\n  border-radius: 18px;\n  /* Add background, color, and font-family below! */\n  \n}'
+          },
+          solution: {
+            css: '.card {\n  padding: 24px;\n  border-radius: 18px;\n  background: #FCE7F3;\n  color: #9D174D;\n  font-family: Georgia, serif;\n}'
+          },
+          checks: [
+            { label: 'Set a background or background-color on .card', test: c => /background(?:-color)?\s*:\s*[^;]+;/i.test(c.css) },
+            { label: 'Set text color on .card', test: c => /(?:^|[\s{;])color\s*:\s*[^;]+;/i.test(c.css) },
+            { label: 'Choose a font-family', test: c => /font-family\s*:\s*[^;]+;/i.test(c.css) }
+          ]
+        },
+        {
+          id: 5,
+          moduleId: 2,
+          title: 'Rounded Corners & Cozy Spacing',
+          xp: 60,
+          urlBar: 'peachy.site/pill-button.css',
+          tabs: ['css', 'html'],
+          story: 'Sharp rectangles look robotic—let us make our button look soft, bubbly, and tappable using <strong>padding</strong> (breathing room inside) and <strong>border-radius</strong> (roundness)!',
+          concept: '<code>padding: 14px 28px;</code> adds space inside. <code>border-radius: 999px;</code> turns any box into a smooth pill shape!',
+          hint: 'Inside .cute-btn { }, add padding: 14px 28px;, border-radius: 999px;, and box-shadow: 0 6px 16px pink;.',
+          chips: ['padding: 14px 28px;', 'border-radius: 999px;', 'box-shadow: 0 8px 18px rgba(236,72,153,0.3);'],
+          starter: {
+            html: '<div style="text-align:center;padding-top:40px;">\n  <button class="cute-btn">Shop Pastel Clips 🎀</button>\n</div>',
+            css: '.cute-btn {\n  background: #EC4899;\n  color: white;\n  border: none;\n  font-weight: bold;\n  cursor: pointer;\n  /* Add padding, border-radius, and box-shadow! */\n  \n}'
+          },
+          solution: {
+            css: '.cute-btn {\n  background: #EC4899;\n  color: white;\n  border: none;\n  font-weight: bold;\n  cursor: pointer;\n  padding: 14px 28px;\n  border-radius: 999px;\n  box-shadow: 0 8px 18px rgba(236, 72, 153, 0.35);\n}'
+          },
+          checks: [
+            { label: 'Add breathing room with padding', test: c => /padding\s*:\s*[^;]+;/i.test(c.css) },
+            { label: 'Make corners round with border-radius', test: c => /border-radius\s*:\s*[^;]+;/i.test(c.css) },
+            { label: 'Add depth with box-shadow', test: c => /box-shadow\s*:\s*[^;]+;/i.test(c.css) }
+          ]
+        },
+        {
+          id: 6,
+          moduleId: 2,
+          title: 'Flexbox Magic (Side-by-Side)',
+          xp: 70,
+          urlBar: 'peachy.site/flexbox.css',
+          tabs: ['css', 'html'],
+          story: 'Notice how these cute drink cards are stacked vertically? <strong>Flexbox</strong> is a superpower that lines items up side-by-side effortlessly!',
+          concept: 'Add <code>display: flex;</code> to the parent container, <code>gap: 12px;</code> for space between items, and <code>justify-content: center;</code> to center them!',
+          hint: 'Inside .menu-row { }, write display: flex; gap: 12px; justify-content: center;',
+          chips: ['display: flex;', 'gap: 12px;', 'justify-content: center;'],
+          starter: {
+            html: '<div class="menu-row">\n  <div class="drink">🍓 Milk</div>\n  <div class="drink">🍵 Matcha</div>\n  <div class="drink">🧋 Boba</div>\n</div>',
+            css: '.menu-row {\n  /* Turn this into a Flexbox row with gap and centering! */\n  \n}\n.drink {\n  background: #FFF0F6;\n  border: 2px solid #F9A8D4;\n  border-radius: 14px;\n  padding: 16px;\n  font-weight: 700;\n  text-align: center;\n}'
+          },
+          solution: {
+            css: '.menu-row {\n  display: flex;\n  gap: 12px;\n  justify-content: center;\n}\n.drink {\n  background: #FFF0F6;\n  border: 2px solid #F9A8D4;\n  border-radius: 14px;\n  padding: 16px;\n  font-weight: 700;\n  text-align: center;\n}'
+          },
+          checks: [
+            { label: 'Enable Flexbox with display: flex;', test: c => /display\s*:\s*flex\s*;/i.test(c.css) },
+            { label: 'Add spacing between cards using gap', test: c => /gap\s*:\s*[^;]+;/i.test(c.css) },
+            { label: 'Center the row with justify-content', test: c => /justify-content\s*:\s*[^;]+;/i.test(c.css) }
+          ]
+        },
+
+        /* -------------------- MODULE 3: JAVASCRIPT -------------------- */
+        {
+          id: 7,
+          moduleId: 3,
+          title: 'Variables & Greeting Text',
+          xp: 70,
+          urlBar: 'peachy.site/greeting.js',
+          tabs: ['js', 'html'],
+          story: 'Welcome to <strong>JavaScript</strong>—the brain of your website! A <strong>variable</strong> is like a labeled storage jar that remembers information like your name.',
+          concept: 'Write <code>let name = "Chloe";</code> then change an element on the page using <code>document.getElementById("msg").textContent = ...</code>.',
+          hint: 'Create let name = "Bestie"; and set document.getElementById("msg").textContent = "Hello, " + name + "!";',
+          chips: ['let name = "Bestie";', 'document.getElementById("msg").textContent = "Hello, " + name + "!";'],
+          starter: {
+            html: '<div style="text-align:center;padding:30px;background:#FFF0F6;border-radius:18px;">\n  <h2 id="msg">Waiting for JavaScript...</h2>\n</div>',
+            css: 'h2 { color: #DB2777; }',
+            js: '// 1. Create a variable called name\n// 2. Update #msg textContent\n'
+          },
+          solution: {
+            js: 'let name = "Bestie";\ndocument.getElementById("msg").textContent = "Welcome back, " + name + " ✨";'
+          },
+          checks: [
+            { label: 'Create a variable using let or const', test: c => /\b(let|const)\s+\w+\s*=\s*['"][^'"]+['"]/i.test(c.js) },
+            { label: 'Update #msg using getElementById("msg")', test: c => /getElementById\s*\(\s*['"]msg['"]\s*\)/i.test(c.js) && /(textContent|innerText|innerHTML)\s*=/i.test(c.js) }
+          ]
+        },
+        {
+          id: 8,
+          moduleId: 3,
+          title: 'Click Magic (Event Listeners)',
+          xp: 80,
+          urlBar: 'peachy.site/click-magic.js',
+          tabs: ['js', 'html'],
+          story: 'Let us make a button actually DO something when clicked! In JavaScript, <code>addEventListener("click", ...)</code> listens for a tap or click and runs your code.',
+          concept: 'Select the button by its id, attach <code>.addEventListener("click", function() { ... })</code>, and change the mood message inside!',
+          hint: 'Select #magic-btn and inside the click function set document.getElementById("mood").textContent = "Sparkly & Happy ✨";',
+          chips: ['document.getElementById("magic-btn").addEventListener("click", function() {\n  document.getElementById("mood").textContent = "Sparkly & Happy ✨";\n});'],
+          starter: {
+            html: '<div style="text-align:center;padding:28px;">\n  <h2 id="mood">Feeling sleepy... ☁️</h2>\n  <button id="magic-btn" style="background:#EC4899;color:white;border:none;padding:12px 22px;border-radius:999px;font-weight:700;cursor:pointer;">Drink Iced Matcha 🍵</button>\n</div>',
+            css: '',
+            js: '// Listen for a click on #magic-btn and change #mood!\n'
+          },
+          solution: {
+            js: 'document.getElementById("magic-btn").addEventListener("click", function() {\n  document.getElementById("mood").textContent = "Wide awake & Sparkly! ✨";\n});'
+          },
+          checks: [
+            { label: 'Attach a "click" addEventListener to #magic-btn', test: c => /getElementById\s*\(\s*['"]magic-btn['"]\s*\)/i.test(c.js) && /addEventListener\s*\(\s*['"]click['"]/i.test(c.js) },
+            { label: 'Update #mood inside the click handler', test: c => /getElementById\s*\(\s*['"]mood['"]\s*\)/i.test(c.js) && /(textContent|innerText|innerHTML)\s*=/i.test(c.js) }
+          ]
+        },
+        {
+          id: 9,
+          moduleId: 3,
+          title: 'Build a Live Heart Counter',
+          xp: 80,
+          urlBar: 'peachy.site/heart-counter.js',
+          tabs: ['js', 'html'],
+          story: 'Ever wondered how Instagram likes count up when you tap the heart? You are about to build one yourself right now!',
+          concept: 'Start with <code>let likes = 0;</code>. Each time the button is clicked, increase it with <code>likes++</code> and display it inside <code>#count</code>!',
+          hint: 'Inside the click listener, write likes++; and document.getElementById("count").textContent = likes;',
+          chips: ['let likes = 0;', 'likes++;', 'document.getElementById("count").textContent = likes;'],
+          starter: {
+            html: '<div style="text-align:center;padding:28px;background:#FFF0F6;border-radius:18px;">\n  <h2 style="margin-bottom:12px;">❤️ Likes: <span id="count">0</span></h2>\n  <button id="like-btn" style="background:#F43F5E;color:white;border:none;padding:12px 24px;border-radius:999px;font-weight:700;cursor:pointer;">Tap to Like 💖</button>\n</div>',
+            css: '',
+            js: 'let likes = 0;\n\ndocument.getElementById("like-btn").addEventListener("click", function() {\n  // Increase likes by 1 and update #count!\n  \n});'
+          },
+          solution: {
+            js: 'let likes = 0;\n\ndocument.getElementById("like-btn").addEventListener("click", function() {\n  likes++;\n  document.getElementById("count").textContent = likes;\n});'
+          },
+          checks: [
+            { label: 'Keep track of likes with let likes = 0', test: c => /\blet\s+likes\s*=\s*\d+/i.test(c.js) },
+            { label: 'Increase likes and update #count', test: c => /(likes\s*\+\+|\+\+\s*likes|likes\s*\+=\s*1|likes\s*=\s*likes\s*\+\s*1)/i.test(c.js) && /getElementById\s*\(\s*['"]count['"]\s*\)/i.test(c.js) }
+          ]
+        },
+
+        /* -------------------- MODULE 4: BACKEND & APIS -------------------- */
+        {
+          id: 10,
+          moduleId: 4,
+          title: 'What is JSON? (Data Recipes)',
+          xp: 80,
+          urlBar: 'api.peachy.cafe/menu.json',
+          previewMode: 'json-card',
+          tabs: ['json'],
+          story: 'Welcome to the <strong>Backend</strong>! Websites send data back and forth in a neat format called <strong>JSON</strong>—it looks like a recipe card with <code>"key": "value"</code> pairs.',
+          concept: 'In JSON, every key MUST use double quotes <code>"name"</code>. Numbers like <code>5.50</code> and booleans like <code>true</code> do not need quotes.',
+          hint: 'Make sure your JSON has "name", "price" (a number), and "available": true, with commas between lines (no trailing comma on the last line!).',
+          chips: ['"name": "Strawberry Matcha"', '"price": 5.5', '"available": true'],
+          starter: {
+            json: '{\n  "name": "Iced Vanilla Latte",\n  "price": 4.5,\n  "available": false\n}'
+          },
+          solution: {
+            json: '{\n  "name": "Strawberry Cloud Matcha",\n  "price": 5.5,\n  "available": true\n}'
+          },
+          checks: [
+            {
+              label: 'Write valid JSON syntax (no red error badge)',
+              test: c => {
+                try { JSON.parse(c.json); return true; } catch (e) { return false; }
+              }
+            },
+            {
+              label: 'Include "name", numeric "price", and "available": true',
+              test: c => {
+                try {
+                  const obj = JSON.parse(c.json);
+                  return typeof obj.name === 'string' && obj.name.trim().length > 1 && typeof obj.price === 'number' && obj.available === true;
+                } catch (e) { return false; }
+              }
+            }
+          ]
+        },
+        {
+          id: 11,
+          moduleId: 4,
+          title: 'Fetching Data from an API',
+          xp: 90,
+          urlBar: 'GET /api/drinks',
+          previewMode: 'api-fetch',
+          tabs: ['js'],
+          story: 'How does your frontend grab live menu items from a server? With <code>fetch()</code>! Think of <code>fetch()</code> as a friendly waiter walking to the kitchen and bringing back JSON.',
+          concept: 'Call <code>fetch("/api/drinks")</code>, turn the response into JSON with <code>.then(res => res.json())</code>, and pass the data to <code>renderMenu(data)</code>!',
+          hint: 'Write fetch("/api/drinks").then(res => res.json()).then(data => renderMenu(data)); and click Run Fetch!',
+          chips: ['fetch("/api/drinks")\n  .then(res => res.json())\n  .then(data => renderMenu(data));'],
+          starter: {
+            js: '// Ask our mock cafe server for "/api/drinks" and call renderMenu(data)!\n'
+          },
+          solution: {
+            js: 'fetch("/api/drinks")\n  .then(res => res.json())\n  .then(data => renderMenu(data));'
+          },
+          checks: [
+            { label: 'Call fetch("/api/drinks")', test: c => /fetch\s*\(\s*['"]\/api\/drinks\/?['"]\s*\)/i.test(c.js) },
+            { label: 'Convert response with .json() and call renderMenu', test: c => /\.json\s*\(\s*\)/i.test(c.js) && /renderMenu\s*\(/i.test(c.js) }
+          ]
+        },
+        {
+          id: 12,
+          moduleId: 4,
+          title: 'Your First Server Route (Express)',
+          xp: 90,
+          urlBar: 'node server.js → /api/hello',
+          previewMode: 'express-route',
+          tabs: ['js'],
+          story: 'Now YOU are the backend chef! Using Node & Express style code, let us build an API endpoint at <code>/api/hello</code> that replies with a cute JSON greeting.',
+          concept: '<code>app.get("/api/hello", (req, res) => { res.json({ message: "Hi!" }); });</code> listens for visitors and sends back JSON.',
+          hint: 'Define app.get("/api/hello", (req, res) => { res.json({ message: "Hello from my server!" }); });',
+          chips: ['app.get("/api/hello", (req, res) => {\n  res.json({ message: "Hello from my server! 🍓" });\n});'],
+          starter: {
+            js: '// Create a GET route at "/api/hello" that responds with res.json({ message: "..." })\n'
+          },
+          solution: {
+            js: 'app.get("/api/hello", (req, res) => {\n  res.json({ message: "Hello from Peachy Server! 🧋", status: "cozy" });\n});'
+          },
+          checks: [
+            { label: 'Register a GET route for "/api/hello"', test: c => /app\.get\s*\(\s*['"]\/api\/hello\/?['"]/i.test(c.js) },
+            { label: 'Send a JSON response with res.json(...)', test: c => /res\.json\s*\(\s*\{[\s\S]*\}\s*\)/i.test(c.js) }
+          ]
+        },
+
+        /* -------------------- MODULE 5: DATABASES & LOGIN -------------------- */
+        {
+          id: 13,
+          moduleId: 5,
+          title: 'SQL Basics: Reading a Table',
+          xp: 90,
+          urlBar: 'database://orders (SELECT)',
+          previewMode: 'sql-select',
+          tabs: ['sql'],
+          story: 'Apps remember orders and users inside a <strong>Database</strong> (like a super-powered spreadsheet!). We talk to databases using a language called <strong>SQL</strong>.',
+          concept: '<code>SELECT * FROM orders</code> means "Show me EVERY column (*) from the orders table."',
+          hint: 'Type SELECT * FROM orders; (or add WHERE drink = "Iced Matcha") and click Run Query!',
+          chips: ['SELECT * FROM orders;', 'SELECT customer, drink FROM orders;'],
+          starter: {
+            sql: '-- Ask the database to show all rows from the orders table\n'
+          },
+          solution: {
+            sql: 'SELECT * FROM orders;'
+          },
+          checks: [
+            { label: 'Write a SELECT query reading FROM orders', test: c => /SELECT\s+[\w\s,*]+\s+FROM\s+orders/i.test(c.sql) }
+          ]
+        },
+        {
+          id: 14,
+          moduleId: 5,
+          title: 'SQL: Saving New Rows (INSERT)',
+          xp: 90,
+          urlBar: 'database://orders (INSERT)',
+          previewMode: 'sql-insert',
+          tabs: ['sql'],
+          story: 'When someone places a new boba order on your website, the backend saves it with SQL <strong>INSERT</strong>! Try adding a brand-new customer order to our live table.',
+          concept: 'Write <code>INSERT INTO orders VALUES (4, \'Mia\', \'Rose Milk Tea\');</code> and tap <strong>Run SQL</strong> to see row #4 appear!',
+          hint: 'Type INSERT INTO orders VALUES (4, \'Mia\', \'Rose Milk Tea\'); and press Run SQL!',
+          chips: ["INSERT INTO orders VALUES (4, 'Mia', 'Rose Milk Tea');"],
+          starter: {
+            sql: "-- Add a new order row (id, customer, drink) into orders!\nSELECT * FROM orders;"
+          },
+          solution: {
+            sql: "INSERT INTO orders VALUES (4, 'Mia', 'Rose Milk Tea');"
+          },
+          checks: [
+            { label: 'Write a valid SELECT or INSERT SQL query for orders', test: c => /(SELECT\s+[\w\s,*]+\s+FROM\s+orders|INSERT\s+INTO\s+orders(?:\s*\([^)]*\))?\s+VALUES\s*\([^)]+\))/i.test(c.sql) },
+            { label: 'Add a new row using INSERT INTO orders VALUES (...)', test: c => /INSERT\s+INTO\s+orders(?:\s*\([^)]*\))?\s+VALUES\s*\([^)]+\)/i.test(c.sql) }
+          ]
+        },
+        {
+          id: 15,
+          moduleId: 5,
+          title: 'Simple Login Gate (Auth)',
+          xp: 100,
+          urlBar: 'auth://checkLogin()',
+          previewMode: 'auth-login',
+          tabs: ['js'],
+          story: 'Almost every full-stack website needs a <strong>Login check</strong>! Let us write a safety guard function <code>checkLogin(email, password)</code> that validates an email and password.',
+          concept: 'Return <code>true</code> only if <code>email.includes("@")</code> AND <code>password.length >= 6</code>. Otherwise return <code>false</code>!',
+          hint: 'Inside checkLogin(email, password), write: return email.includes("@") && password.length >= 6;',
+          chips: ['return email.includes("@") && password.length >= 6;'],
+          starter: {
+            js: 'function checkLogin(email, password) {\n  // Return true if email contains "@" AND password length is >= 6\n  return false;\n}'
+          },
+          solution: {
+            js: 'function checkLogin(email, password) {\n  return email.includes("@") && password.length >= 6;\n}'
+          },
+          checks: [
+            { label: 'Check that email includes "@"', test: c => /email\.includes\s*\(\s*['"]@['"]\s*\)|@/.test(c.js) },
+            { label: 'Check that password.length >= 6', test: c => /password\.length\s*>=\s*6/.test(c.js) },
+            {
+              label: 'Pass live validation test (valid returns true, weak returns false)',
+              test: c => {
+                try {
+                  const fn = new Function(c.js + '\nreturn checkLogin;');
+                  const check = fn();
+                  return check('mia@peachy.dev', 'secret123') === true
+                    && check('notanemail', 'secret123') === false
+                    && check('mia@peachy.dev', '123') === false;
+                } catch (e) { return false; }
+              }
+            }
+          ]
+        },
+
+        /* -------------------- MODULE 6: SEO, SOCIAL & LAUNCH -------------------- */
+        {
+          id: 16,
+          moduleId: 6,
+          title: 'Google Search Preview (SEO)',
+          xp: 90,
+          urlBar: 'google.com/search?q=my-site',
+          previewMode: 'seo-google',
+          tabs: ['html'],
+          story: 'Website management is not just design—you want people to FIND your site on Google! That is called <strong>SEO</strong> (Search Engine Optimization).',
+          concept: 'Google reads your <code>&lt;title&gt;</code> tag for the blue link and your <code>&lt;meta name="description" content="..."&gt;</code> for the gray summary underneath!',
+          hint: 'Edit <title> and add <meta name="description" content="Cozy handmade jewelry & pastel clips crafted with love." />.',
+          chips: ['<title>Peachy Boutique | Cute Accessories</title>', '<meta name="description" content="Handmade pastel hair clips, stickers, and cozy desk gifts." />'],
+          starter: {
+            html: '<head>\n  <title>Untitled</title>\n  <!-- Add your SEO meta description below! -->\n  \n</head>'
+          },
+          solution: {
+            html: '<head>\n  <title>Peachy Boutique | Handmade Pastel Clips</title>\n  <meta name="description" content="Shop handmade pastel hair clips, cozy stationery, and dreamy gifts shipped worldwide." />\n</head>'
+          },
+          checks: [
+            { label: 'Give your site a descriptive <title> (at least 5 characters)', test: c => { const m = c.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i); return Boolean(m && m[1].trim().length >= 5 && m[1].trim().toLowerCase() !== 'untitled'); } },
+            { label: 'Add <meta name="description" content="...">', test: c => extractMetaContent(c.html, 'name', 'description').length >= 10 }
+          ]
+        },
+        {
+          id: 17,
+          moduleId: 6,
+          title: 'Instagram & WhatsApp Share Cards',
+          xp: 100,
+          urlBar: 'social-preview://open-graph',
+          previewMode: 'seo-social',
+          tabs: ['html'],
+          story: 'Ever notice how sharing a link on WhatsApp, Instagram DMs, or Twitter shows a gorgeous preview card? Social media managers control that with <strong>Open Graph</strong> tags!',
+          concept: 'Add <code>&lt;meta property="og:title" content="..."&gt;</code> and <code>&lt;meta property="og:description" content="..."&gt;</code> inside <code>&lt;head&gt;</code>.',
+          hint: 'Add both og:title and og:description meta tags (plus a <title> and meta description) to see the live Social Card light up!',
+          chips: [
+            '<meta property="og:title" content="Chloe\'s Cozy Studio" />',
+            '<meta property="og:description" content="Art prints, recipes, and daily aesthetic inspo!" />'
+          ],
+          starter: {
+            html: '<head>\n  <title>Chloe Creative Studio</title>\n  <meta name="description" content="Pastel art prints, matcha recipes, and creative tips." />\n  <!-- Add og:title and og:description meta tags below! -->\n  \n</head>'
+          },
+          solution: {
+            html: '<head>\n  <title>Chloe Creative Studio</title>\n  <meta name="description" content="Pastel art prints, matcha recipes, and creative tips." />\n  <meta property="og:title" content="Chloe Creative Studio ✨" />\n  <meta property="og:description" content="Shop pastel prints, follow my vlog, and grab free wallpapers!" />\n</head>'
+          },
+          checks: [
+            { label: 'Keep <title> and <meta name="description">', test: c => /<title[^>]*>[^<]{3,}<\/title>/i.test(c.html) && extractMetaContent(c.html, 'name', 'description').length >= 8 },
+            { label: 'Add og:title and og:description meta tags', test: c => extractMetaContent(c.html, 'property', 'og:title').length >= 3 && extractMetaContent(c.html, 'property', 'og:description').length >= 5 }
+          ]
+        },
+        {
+          id: 18,
+          moduleId: 6,
+          title: 'Final Boss: Link-in-Bio & GitHub Launch',
+          xp: 150,
+          urlBar: 'yourname.github.io',
+          tabs: ['html', 'css', 'js'],
+          story: 'OMG you made it to the Final Boss! Combine <strong>HTML, CSS, and JavaScript</strong> to customize your very own Link-in-Bio website—then head to the Free Sandbox to download it for GitHub Pages!',
+          concept: 'Add your own <code>&lt;h1&gt;</code> name, at least 2 <code>&lt;a&gt;</code> social links, custom CSS styling, and a working click button in JS!',
+          hint: 'Change the <h1> text, make sure there are 2 <a> links, style .bio-card in style.css, and wire up #wave-btn in script.js!',
+          chips: ['<a class="link-btn" href="https://youtube.com">🎬 YouTube</a>', 'border-radius: 24px;', 'document.getElementById("wave-btn").addEventListener("click", function() {\n  document.getElementById("wave-msg").textContent = "Waves sent! 💖";\n});'],
+          starter: {
+            html: '<div class="bio-card">\n  <h1>Your Name Here 🌸</h1>\n  <p>Creator • Web Developer • Matcha Lover</p>\n  <a class="link-btn" href="https://instagram.com" target="_blank">📸 Instagram</a>\n  <!-- Add a 2nd social link <a> below! -->\n  \n  <button id="wave-btn" class="wave-btn">👋 Say Hi</button>\n  <p id="wave-msg"></p>\n</div>',
+            css: 'body { background: #FFF0F6; display: flex; justify-content: center; padding: 24px; }\n.bio-card { background: white; padding: 24px; border-radius: 24px; text-align: center; width: 100%; max-width: 320px; border: 2px solid #FBCFE8; }\n.link-btn { display: block; margin: 10px 0; padding: 11px; background: #FCE7F3; color: #9D174D; text-decoration: none; border-radius: 999px; font-weight: 700; }\n.wave-btn { margin-top: 8px; padding: 10px 20px; border: none; border-radius: 999px; background: #EC4899; color: white; font-weight: 700; cursor: pointer; }',
+            js: '// Make #wave-btn show a cute message inside #wave-msg when clicked!\n'
+          },
+          solution: {
+            html: '<div class="bio-card">\n  <h1>Chloe\'s Cozy Corner 🌸</h1>\n  <p>Creator • Full-Stack Dev • Matcha Lover</p>\n  <a class="link-btn" href="https://instagram.com" target="_blank">📸 Instagram</a>\n  <a class="link-btn" href="https://youtube.com" target="_blank">🎬 YouTube</a>\n  <button id="wave-btn" class="wave-btn">👋 Say Hi</button>\n  <p id="wave-msg"></p>\n</div>',
+            css: 'body { background: linear-gradient(135deg, #FCE7F3, #FFEDD5); display: flex; justify-content: center; padding: 24px; min-height: 100vh; }\n.bio-card { background: white; padding: 24px; border-radius: 24px; text-align: center; width: 100%; max-width: 320px; border: 2px solid #FBCFE8; box-shadow: 0 10px 24px rgba(236,72,153,0.14); }\n.link-btn { display: block; margin: 10px 0; padding: 11px; background: #FCE7F3; color: #9D174D; text-decoration: none; border-radius: 999px; font-weight: 700; }\n.wave-btn { margin-top: 8px; padding: 10px 20px; border: none; border-radius: 999px; background: #EC4899; color: white; font-weight: 700; cursor: pointer; }',
+            js: 'document.getElementById("wave-btn").addEventListener("click", function() {\n  document.getElementById("wave-msg").textContent = "Yay! Sending sparkles to you! 💖";\n});'
+          },
+          checks: [
+            { label: 'Customize your <h1> heading', test: c => /<h1[^>]*>[^<]{3,}<\/h1>/i.test(c.html) && !/Your Name Here/i.test(c.html) },
+            { label: 'Include at least 2 <a href="..."> social links', test: c => (c.html.match(/<a\b[^>]*href\s*=\s*["'][^"']+["'][^>]*>/gi) || []).length >= 2 },
+            { label: 'Make #wave-btn interactive with addEventListener("click")', test: c => /addEventListener\s*\(\s*['"]click['"]/i.test(c.js) && /wave-msg/i.test(c.js) }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         4. SANDBOX STARTER TEMPLATES
+         ===================================================================== */
+      const SANDBOX_TEMPLATES = {
+        bio: {
+          html: '<div class="card">\n  <div class="avatar">🍓</div>\n  <h1>Peachy Bestie</h1>\n  <p class="bio">Dreaming in pastels &amp; learning Full-Stack Web Dev!</p>\n  <a class="pill" href="https://instagram.com" target="_blank">📸 Instagram</a>\n  <a class="pill" href="https://pinterest.com" target="_blank">📌 Pinterest</a>\n  <a class="pill" href="https://youtube.com" target="_blank">🎬 YouTube</a>\n  <button id="sparkle-btn" class="sparkle-btn">✨ Send Sparkles (<span id="sparks">0</span>)</button>\n</div>',
+          css: 'body {\n  min-height: 100vh;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background: linear-gradient(135deg, #FCE7F3, #FFEDD5, #F3E8FF);\n  padding: 20px;\n}\n.card {\n  background: #FFFFFF;\n  border: 3px solid #FBCFE8;\n  border-radius: 28px;\n  padding: 28px 22px;\n  max-width: 340px;\n  width: 100%;\n  text-align: center;\n  box-shadow: 0 14px 32px rgba(236, 72, 153, 0.14);\n}\n.avatar {\n  width: 68px;\n  height: 68px;\n  margin: 0 auto 10px;\n  border-radius: 50%;\n  background: #FFF0F6;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 2rem;\n}\nh1 { margin: 0 0 6px; color: #4A2545; font-size: 1.4rem; }\n.bio { color: #845A7C; font-size: 0.9rem; margin-bottom: 18px; }\n.pill {\n  display: block;\n  margin: 10px 0;\n  padding: 12px;\n  border-radius: 999px;\n  background: #FFF0F6;\n  border: 2px solid #F9A8D4;\n  color: #9D174D;\n  font-weight: 700;\n  text-decoration: none;\n}\n.pill:hover { background: #FCE7F3; }\n.sparkle-btn {\n  margin-top: 10px;\n  padding: 12px 20px;\n  border-radius: 999px;\n  border: none;\n  background: #EC4899;\n  color: white;\n  font-weight: 700;\n  cursor: pointer;\n}',
+          js: 'let sparks = 0;\ndocument.getElementById("sparkle-btn").addEventListener("click", function() {\n  sparks++;\n  document.getElementById("sparks").textContent = sparks;\n});'
+        },
+        cafe: {
+          html: '<div class="menu">\n  <h1>🧋 Cloud Nine Boba Cafe</h1>\n  <p class="sub">Tap any drink to add it to your tray!</p>\n  <div class="grid">\n    <button class="item" data-drink="Strawberry Milk">🍓 Strawberry Milk — $5</button>\n    <button class="item" data-drink="Iced Matcha">🍵 Iced Matcha — $5.50</button>\n    <button class="item" data-drink="Brown Sugar Boba">🧋 Brown Sugar Boba — $6</button>\n  </div>\n  <div class="tray" id="tray">Your tray is empty ✨</div>\n</div>',
+          css: 'body { background: #FFF7FA; padding: 20px; }\n.menu { max-width: 420px; margin: 0 auto; background: white; border: 2px solid #FBCFE8; border-radius: 24px; padding: 22px; text-align: center; }\nh1 { color: #DB2777; font-size: 1.35rem; margin-bottom: 4px; }\n.sub { color: #845A7C; font-size: 0.88rem; margin-bottom: 16px; }\n.grid { display: flex; flex-direction: column; gap: 10px; }\n.item { padding: 13px; border-radius: 16px; border: 2px solid #F9A8D4; background: #FFF0F6; color: #4A2545; font-weight: 700; cursor: pointer; }\n.item:hover { background: #FCE7F3; }\n.tray { margin-top: 16px; padding: 12px; border-radius: 14px; background: #ECFDF5; color: #065F46; font-weight: 700; font-size: 0.9rem; }',
+          js: 'const order = [];\ndocument.querySelectorAll(".item").forEach(function(btn) {\n  btn.addEventListener("click", function() {\n    order.push(btn.getAttribute("data-drink"));\n    document.getElementById("tray").textContent = "Order (" + order.length + "): " + order.join(", ");\n  });\n});'
+        },
+        mood: {
+          html: '<div class="wrap">\n  <h2>🌈 Pick Your Cozy Vibe</h2>\n  <div class="btns">\n    <button data-bg="#FCE7F3" data-msg="Strawberry Dream Mode 🍓">🍓 Pink</button>\n    <button data-bg="#FEF3C7" data-msg="Honey Sunshine Mode ☀️">☀️ Peach</button>\n    <button data-bg="#F3E8FF" data-msg="Lavender Cloud Mode ☁️">☁️ Lavender</button>\n  </div>\n  <p id="vibe-text">Tap a pastel mood above!</p>\n</div>',
+          css: 'body { min-height: 100vh; display: flex; align-items: center; justify-content: center; transition: background 0.3s; background: #FFF7FA; }\n.wrap { background: white; padding: 26px; border-radius: 24px; border: 2px solid #F6D0E2; text-align: center; }\n.btns { display: flex; gap: 10px; justify-content: center; margin: 16px 0; flex-wrap: wrap; }\nbutton { padding: 10px 16px; border-radius: 999px; border: 2px solid #F9A8D4; background: #FFF0F6; font-weight: 700; cursor: pointer; }',
+          js: 'document.querySelectorAll("button").forEach(function(b) {\n  b.addEventListener("click", function() {\n    document.body.style.background = b.getAttribute("data-bg");\n    document.getElementById("vibe-text").textContent = b.getAttribute("data-msg");\n  });\n});'
+        },
+        blank: {
+          html: '<h1>Hello, World! 🌸</h1>\n<p>Start building anything you imagine here.</p>',
+          css: 'body {\n  background: #FFF7FA;\n  color: #4A2545;\n  padding: 24px;\n}',
+          js: '// Write your JavaScript magic here!\n'
+        }
+      };
+
+      /* =====================================================================
+         5. CHEAT SHEET DATA
+         ===================================================================== */
+      const CHEAT_SHEET = [
+        {
+          category: '🍓 HTML Building Blocks',
+          items: [
+            { desc: 'Big Headline', code: '<h1>My Title</h1>' },
+            { desc: 'Paragraph', code: '<p>Hello world!</p>' },
+            { desc: 'Clickable Link', code: '<a href="https://example.com">Click me</a>' },
+            { desc: 'Image with alt text', code: '<img src="photo.jpg" alt="Cute cat" />' },
+            { desc: 'Bulleted List', code: '<ul><li>Item 1</li><li>Item 2</li></ul>' }
+          ]
+        },
+        {
+          category: '🎀 CSS Pastel Styling',
+          items: [
+            { desc: 'Background & Text Color', code: 'background: #FCE7F3; color: #9D174D;' },
+            { desc: 'Rounded Pill Shape', code: 'border-radius: 999px; padding: 12px 24px;' },
+            { desc: 'Side-by-Side Flexbox', code: 'display: flex; gap: 12px; justify-content: center;' }
+          ]
+        },
+        {
+          category: '✨ JavaScript Interactivity',
+          items: [
+            { desc: 'Store a Variable', code: 'let likes = 0;' },
+            { desc: 'Change Page Text', code: 'document.getElementById("msg").textContent = "Hi!";' },
+            { desc: 'Button Click Event', code: 'btn.addEventListener("click", function() { ... });' }
+          ]
+        },
+        {
+          category: '🧋 Backend, APIs & SQL',
+          items: [
+            { desc: 'Fetch API Data', code: 'fetch("/api/drinks").then(r => r.json())' },
+            { desc: 'Express GET Route', code: 'app.get("/api/hello", (req, res) => res.json({ ok: true }));' },
+            { desc: 'Read Database Table', code: 'SELECT * FROM orders;' },
+            { desc: 'Insert Database Row', code: "INSERT INTO orders VALUES (4, 'Mia', 'Matcha');" }
+          ]
+        },
+        {
+          category: '🚀 SEO & Social Media Tags',
+          items: [
+            { desc: 'Google Description', code: '<meta name="description" content="My cute website!" />' },
+            { desc: 'Social Share Title', code: '<meta property="og:title" content="My Studio" />' }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         6. APPLICATION STATE & SIMULATED DATABASE
+         ===================================================================== */
+      const DEFAULT_SQL_ROWS = [
+        { id: 1, customer: 'Chloe', drink: 'Iced Matcha' },
+        { id: 2, customer: 'Aria', drink: 'Strawberry Milk' },
+        { id: 3, customer: 'Luna', drink: 'Vanilla Boba' }
+      ];
+      let sqlRows = DEFAULT_SQL_ROWS.map(r => ({ ...r }));
+
+      let state = {
+        learnerName: '',
+        view: 'learn',
+        currentLessonId: 1,
+        activeTab: 'html',
+        sandboxTab: 'html',
+        completedLessons: [],
+        xp: 0,
+        soundOn: true,
+        equippedSticker: 'welcome',
+        placedStickers: [],
+        userCode: {},
+        sandboxCode: { ...SANDBOX_TEMPLATES.bio }
+      };
+
+      let selectedStampKey = 'welcome';
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          const validIds = new Set(LESSONS.map(l => l.id));
+          state.learnerName = typeof parsed.learnerName === 'string' ? parsed.learnerName.slice(0, 36) : '';
+          state.view = ['learn', 'map', 'sandbox'].includes(parsed.view) ? parsed.view : 'learn';
+          state.currentLessonId = validIds.has(Number(parsed.currentLessonId)) ? Number(parsed.currentLessonId) : 1;
+          state.completedLessons = Array.isArray(parsed.completedLessons)
+            ? [...new Set(parsed.completedLessons.map(id => Number(id)).filter(id => validIds.has(id)))]
+            : [];
+          state.xp = typeof parsed.xp === 'number' && parsed.xp >= 0 ? parsed.xp : 0;
+          state.soundOn = typeof parsed.soundOn === 'boolean' ? parsed.soundOn : true;
+          state.equippedSticker = parsed.equippedSticker === '' || STICKER_SVGS[parsed.equippedSticker] ? String(parsed.equippedSticker) : 'welcome';
+          state.placedStickers = Array.isArray(parsed.placedStickers)
+            ? parsed.placedStickers
+                .filter(s => s && STICKER_SVGS[s.key] && typeof s.x === 'number' && typeof s.y === 'number')
+                .slice(0, 30)
+                .map(s => ({ key: String(s.key), x: Math.max(5, Math.min(95, s.x)), y: Math.max(10, Math.min(90, s.y)), rot: Number(s.rot) || 0 }))
+            : [];
+          state.userCode = parsed.userCode && typeof parsed.userCode === 'object' ? parsed.userCode : {};
+          if (parsed.sandboxCode && typeof parsed.sandboxCode === 'object') {
+            state.sandboxCode = {
+              html: String(parsed.sandboxCode.html || ''),
+              css: String(parsed.sandboxCode.css || ''),
+              js: String(parsed.sandboxCode.js || '')
+            };
+          }
+        } catch (e) {
+          // Ignore storage read errors in restricted iframes
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore quota or sandboxed storage errors
+        }
+      }
+
+      function getLesson(id) {
+        return LESSONS.find(l => l.id === id) || LESSONS[0];
+      }
+
+      function getLessonCode(lesson) {
+        if (!state.userCode[lesson.id]) {
+          state.userCode[lesson.id] = {
+            html: lesson.starter.html || '',
+            css: lesson.starter.css || '',
+            js: lesson.starter.js || '',
+            json: lesson.starter.json || '',
+            sql: lesson.starter.sql || ''
+          };
+        }
+        return state.userCode[lesson.id];
+      }
+
+      /* =====================================================================
+         7. SOUND EFFECTS, TOASTS & CONFETTI
+         ===================================================================== */
+      function playChime(type) {
+        if (!state.soundOn) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const notes = type === 'win' ? [523.25, 659.25, 783.99, 1046.5] : [660, 880];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.08);
+            osc.stop(ctx.currentTime + idx * 0.08 + 0.26);
+          });
+        } catch (e) {
+          // Audio blocked before user gesture
+        }
+      }
+
+      function showToast(title, msg, icon) {
+        const wrap = document.getElementById('toast-wrap');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = '<div style="font-size:1.3rem;">' + escapeHtml(icon || '✨') + '</div>'
+          + '<div><div style="font-family:var(--font-heading);font-weight:700;font-size:0.9rem;">' + escapeHtml(title) + '</div>'
+          + '<div style="font-size:0.8rem;color:var(--ink-muted);">' + escapeHtml(msg) + '</div></div>';
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s';
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
+      }
+
+      function launchConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#F472B6', '#FB923C', '#C084FC', '#34D399', '#FBBF24', '#F9A8D4'];
+        const pieces = [];
+        for (let i = 0; i < 90; i++) {
+          pieces.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * 140,
+            w: 7 + Math.random() * 6,
+            h: 4 + Math.random() * 5,
+            vy: 2.5 + Math.random() * 4,
+            vx: (Math.random() - 0.5) * 3,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.2,
+            color: colors[i % colors.length]
+          });
+        }
+        let frames = 0;
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          });
+          frames++;
+          if (frames < 110) {
+            requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function copyToClipboard(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {
+          // Ignore clipboard errors
+        }
+        document.body.removeChild(ta);
+      }
+
+      function updateLineNumbers(textareaEl, gutterEl) {
+        const count = (textareaEl.value || '').split('\n').length;
+        const nums = [];
+        for (let i = 1; i <= count; i++) nums.push(i);
+        gutterEl.textContent = nums.join('\n');
+        gutterEl.scrollTop = textareaEl.scrollTop;
+      }
+
+      /* =====================================================================
+         8. HEADER, STICKERS & VIEW SWITCHING
+         ===================================================================== */
+      function getUnlockedModuleIds() {
+        return MODULES.filter(mod => {
+          const modLessons = LESSONS.filter(l => l.moduleId === mod.id);
+          return modLessons.length > 0 && modLessons.every(l => state.completedLessons.includes(l.id));
+        }).map(m => m.id);
+      }
+
+      function updateHeader() {
+        document.getElementById('xp-display').textContent = '⭐ ' + state.xp + ' XP';
+        document.getElementById('sticker-count').textContent = String(getUnlockedModuleIds().length);
+        document.getElementById('toggle-sound-btn').textContent = state.soundOn ? '🔊' : '🔇';
+        const sub = document.getElementById('welcome-subtitle');
+        sub.textContent = state.learnerName
+          ? 'Welcome back, ' + state.learnerName + '! 🌸'
+          : 'Full-Stack Coding Made Cozy & Fun';
+
+        const slot = document.getElementById('equipped-sticker-slot');
+        const unlockedKeys = new Set(['welcome', ...getUnlockedModuleIds().map(String)]);
+        if (state.equippedSticker && unlockedKeys.has(String(state.equippedSticker)) && STICKER_SVGS[state.equippedSticker]) {
+          slot.innerHTML = STICKER_SVGS[state.equippedSticker].replace(/width="64" height="64"/, 'width="30" height="30"');
+          slot.classList.add('active');
+        } else {
+          slot.innerHTML = '';
+          slot.classList.remove('active');
+        }
+      }
+
+      /* =====================================================================
+         9. LEARN WORKSPACE RENDERING & LIVE VALIDATION
+         ===================================================================== */
+      function populateDropdown() {
+        const dd = document.getElementById('lesson-dropdown');
+        dd.innerHTML = '';
+        LESSONS.forEach(lesson => {
+          const opt = document.createElement('option');
+          opt.value = String(lesson.id);
+          const doneMark = state.completedLessons.includes(lesson.id) ? '✅ ' : '';
+          opt.textContent = doneMark + lesson.id + '. ' + lesson.title;
+          dd.appendChild(opt);
+        });
+        dd.value = String(state.currentLessonId);
+      }
+
+      function loadLesson(lessonId) {
+        const lesson = getLesson(lessonId);
+        state.currentLessonId = lesson.id;
+        state.activeTab = lesson.tabs[0];
+        saveState();
+
+        const mod = MODULES.find(m => m.id === lesson.moduleId);
+        document.getElementById('lesson-module-badge').textContent = mod.icon + ' Module ' + mod.id + ': ' + mod.title;
+        document.getElementById('lesson-heading').textContent = lesson.id + '. ' + lesson.title;
+        document.getElementById('lesson-xp-pill').textContent = '+' + lesson.xp + ' XP';
+        document.getElementById('lesson-story').innerHTML = lesson.story;
+        document.getElementById('lesson-concept').innerHTML = '<strong>💡 Tip:</strong> ' + lesson.concept;
+        document.getElementById('preview-url-bar').textContent = lesson.urlBar;
+
+        const hintBox = document.getElementById('lesson-hint-box');
+        hintBox.textContent = '💡 Hint: ' + lesson.hint;
+        hintBox.classList.remove('visible');
+
+        // Quick-Insert Chips
+        const chipsEl = document.getElementById('quick-chips');
+        chipsEl.innerHTML = '';
+        (lesson.chips || []).forEach(snippet => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'code-chip';
+          btn.textContent = '+ ' + snippet.split('\n')[0].slice(0, 34) + (snippet.length > 34 ? '…' : '');
+          btn.title = 'Tap to insert code snippet';
+          btn.addEventListener('click', () => {
+            insertAtCursor(document.getElementById('lesson-code-input'), snippet);
+            onLessonCodeChange();
+          });
+          chipsEl.appendChild(btn);
+        });
+
+        // Prev / Next button states
+        document.getElementById('prev-lesson-btn').disabled = lesson.id <= 1;
+        document.getElementById('next-lesson-btn').disabled = lesson.id >= LESSONS.length;
+
+        populateDropdown();
+        renderLessonTabs(lesson);
+        loadLessonEditor();
+        evaluateLesson(false);
+        renderLessonPreview();
+      }
+
+      function renderLessonTabs(lesson) {
+        const tabLabels = {
+          html: 'index.html',
+          css: 'style.css',
+          js: 'script.js',
+          json: 'data.json',
+          sql: 'query.sql'
+        };
+        const wrap = document.getElementById('lesson-editor-tabs');
+        wrap.innerHTML = '';
+        lesson.tabs.forEach(tabKey => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'editor-tab' + (state.activeTab === tabKey ? ' active' : '');
+          btn.textContent = tabLabels[tabKey] || tabKey;
+          btn.addEventListener('click', () => {
+            state.activeTab = tabKey;
+            renderLessonTabs(lesson);
+            loadLessonEditor();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function loadLessonEditor() {
+        const lesson = getLesson(state.currentLessonId);
+        const code = getLessonCode(lesson);
+        const ta = document.getElementById('lesson-code-input');
+        ta.value = code[state.activeTab] || '';
+        updateLineNumbers(ta, document.getElementById('lesson-line-numbers'));
+      }
+
+      function insertAtCursor(textarea, snippet) {
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const before = textarea.value.slice(0, start);
+        const after = textarea.value.slice(end);
+        const prefix = before && !before.endsWith('\n') ? '\n' : '';
+        textarea.value = before + prefix + snippet + '\n' + after;
+        const newPos = (before + prefix + snippet + '\n').length;
+        textarea.focus();
+        textarea.setSelectionRange(newPos, newPos);
+      }
+
+      function onLessonCodeChange() {
+        const lesson = getLesson(state.currentLessonId);
+        const code = getLessonCode(lesson);
+        const ta = document.getElementById('lesson-code-input');
+        code[state.activeTab] = ta.value;
+        updateLineNumbers(ta, document.getElementById('lesson-line-numbers'));
+        saveState();
+        evaluateLesson(true);
+        renderLessonPreview();
+      }
+
+      function evaluateLesson(allowCelebrate) {
+        const lesson = getLesson(state.currentLessonId);
+        const code = getLessonCode(lesson);
+        const listEl = document.getElementById('lesson-checklist');
+        listEl.innerHTML = '';
+
+        let passedCount = 0;
+        lesson.checks.forEach(chk => {
+          let ok = false;
+          try {
+            ok = Boolean(chk.test(code));
+          } catch (e) {
+            ok = false;
+          }
+          if (ok) passedCount++;
+          const li = document.createElement('li');
+          li.className = 'check-item' + (ok ? ' done' : '');
+          li.innerHTML = '<span class="check-dot">' + (ok ? '✓' : '') + '</span><span>' + escapeHtml(chk.label) + '</span>';
+          listEl.appendChild(li);
+        });
+
+        document.getElementById('checklist-progress').textContent = passedCount + ' / ' + lesson.checks.length;
+        const allPassed = passedCount === lesson.checks.length;
+        const banner = document.getElementById('lesson-complete-banner');
+        const nextBtn = document.getElementById('banner-next-btn');
+
+        if (allPassed) {
+          banner.classList.add('visible');
+          nextBtn.textContent = lesson.id < LESSONS.length ? 'Next Lesson →' : '🎨 Open Free Sandbox';
+          if (!state.completedLessons.includes(lesson.id)) {
+            const prevStickers = getUnlockedModuleIds().length;
+            state.completedLessons.push(lesson.id);
+            state.xp += lesson.xp;
+            saveState();
+            updateHeader();
+            populateDropdown();
+            if (allowCelebrate) {
+              playChime('win');
+              launchConfetti();
+              const newStickers = getUnlockedModuleIds().length;
+              if (newStickers > prevStickers) {
+                const mod = MODULES.find(m => m.id === lesson.moduleId);
+                showToast('New Sticker Unlocked!', 'You earned the "' + mod.stickerName + '" sticker!', mod.icon);
+              } else {
+                showToast('Lesson Complete! +' + lesson.xp + ' XP', 'Amazing job, coder!', '🎉');
+              }
+            }
+          }
+        } else {
+          banner.classList.remove('visible');
+        }
+      }
+
+      /* =====================================================================
+         10. LIVE PREVIEW & SPECIAL FULL-STACK SIMULATORS
+         ===================================================================== */
+      function renderLessonPreview() {
+        const lesson = getLesson(state.currentLessonId);
+        const code = getLessonCode(lesson);
+        const iframe = document.getElementById('lesson-preview-iframe');
+        const special = document.getElementById('lesson-special-preview');
+
+        if (!lesson.previewMode) {
+          special.style.display = 'none';
+          iframe.style.display = 'block';
+          iframe.srcdoc = buildPreviewSrcdoc(code.html, code.css, code.js);
+          return;
+        }
+
+        iframe.style.display = 'none';
+        special.style.display = 'flex';
+
+        // 1) JSON Card Visualizer (Lesson 10)
+        if (lesson.previewMode === 'json-card') {
+          try {
+            const data = JSON.parse(code.json || '{}');
+            special.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;">'
+              + '<span class="status-badge status-ok">Valid JSON ✓</span>'
+              + '<span style="font-size:0.78rem;color:var(--ink-muted);">Live Menu Card</span></div>'
+              + '<div style="background:#FFFFFF;border:2px solid var(--pink-light);border-radius:18px;padding:18px;box-shadow:var(--shadow-card);">'
+              + '<div style="font-size:1.8rem;margin-bottom:6px;">🧋</div>'
+              + '<div style="font-family:var(--font-heading);font-weight:700;font-size:1.15rem;">' + escapeHtml(data.name || 'Unnamed Drink') + '</div>'
+              + '<div style="color:var(--pink-primary);font-weight:800;font-size:1.05rem;margin:6px 0;">$' + escapeHtml(data.price !== undefined ? data.price : '0.00') + '</div>'
+              + '<span class="status-badge ' + (data.available ? 'status-ok' : 'status-err') + '">'
+              + (data.available ? 'In Stock ✨' : 'Sold Out') + '</span></div>';
+          } catch (err) {
+            special.innerHTML = '<div><span class="status-badge status-err">JSON Syntax Error</span></div>'
+              + '<div style="background:#FFF1F2;border:1.5px solid #FECDD3;border-radius:14px;padding:12px;font-family:var(--font-mono);font-size:0.8rem;color:#BE123C;">'
+              + escapeHtml(err.message) + '</div>'
+              + '<p style="font-size:0.82rem;color:var(--ink-muted);">Check for double quotes around keys and no extra comma on the last line!</p>';
+          }
+          return;
+        }
+
+        // 2) Mock Fetch API Simulator (Lesson 11)
+        if (lesson.previewMode === 'api-fetch') {
+          special.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">'
+            + '<span style="font-family:var(--font-heading);font-weight:700;">🧋 Mock Cafe API Server</span>'
+            + '<button type="button" class="btn-primary" id="run-fetch-btn" style="padding:7px 14px;font-size:0.82rem;">▶ Run fetch()</button></div>'
+            + '<div id="fetch-output" style="font-size:0.86rem;color:var(--ink-muted);">Click <strong>Run fetch()</strong> to request drinks from <code>/api/drinks</code>!</div>';
+
+          const runFetch = () => {
+            const out = document.getElementById('fetch-output');
+            const mockDrinks = [
+              { icon: '🍓', name: 'Strawberry Cloud Milk', price: '$5.50' },
+              { icon: '🍵', name: 'Iced Honey Matcha', price: '$5.00' },
+              { icon: '🧋', name: 'Vanilla Pearl Boba', price: '$5.75' }
+            ];
+            const fakeFetch = (url) => Promise.resolve({
+              json: () => Promise.resolve(String(url || '').trim().replace(/\/$/, '') === '/api/drinks' ? mockDrinks : [])
+            });
+            const renderMenu = (data) => {
+              const items = Array.isArray(data) ? data : [];
+              out.innerHTML = '<div style="margin-bottom:8px;"><span class="status-badge status-ok">200 OK</span> <span style="font-size:0.78rem;">Fetched ' + items.length + ' drinks!</span></div>'
+                + '<div style="display:grid;gap:8px;">'
+                + items.map(d => '<div style="background:#FFFFFF;border:1.5px solid var(--border-soft);border-radius:12px;padding:10px;display:flex;justify-content:space-between;">'
+                + '<span>' + escapeHtml(d.icon || '🧋') + ' <strong>' + escapeHtml(d.name || 'Drink') + '</strong></span>'
+                + '<span style="color:var(--pink-primary);font-weight:800;">' + escapeHtml(d.price || '') + '</span></div>').join('')
+                + '</div>';
+            };
+            try {
+              const fn = new Function('fetch', 'renderMenu', code.js || '');
+              fn(fakeFetch, renderMenu);
+            } catch (err) {
+              out.innerHTML = '<span class="status-badge status-err">Error</span> <span style="color:#BE123C;font-size:0.82rem;">' + escapeHtml(err.message) + '</span>';
+            }
+          };
+
+          document.getElementById('run-fetch-btn').addEventListener('click', runFetch);
+          if (/fetch\s*\(/i.test(code.js || '')) runFetch();
+          return;
+        }
+
+        // 3) Express Route Tester (Lesson 12)
+        if (lesson.previewMode === 'express-route') {
+          special.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">'
+            + '<span style="font-family:var(--font-heading);font-weight:700;">📡 Express Endpoint Tester</span>'
+            + '<button type="button" class="btn-primary" id="test-route-btn" style="padding:7px 14px;font-size:0.82rem;">GET /api/hello</button></div>'
+            + '<div id="route-output" style="font-size:0.86rem;color:var(--ink-muted);">Write your <code>app.get("/api/hello", ...)</code> route and click test!</div>';
+
+          const runRoute = () => {
+            const out = document.getElementById('route-output');
+            const routes = {};
+            const app = {
+              get: (path, handler) => {
+                const norm = String(path || '').trim().replace(/\/$/, '') || '/';
+                routes[norm] = handler;
+              }
+            };
+            try {
+              const fn = new Function('app', code.js || '');
+              fn(app);
+              if (routes['/api/hello']) {
+                let sent = null;
+                routes['/api/hello']({}, { json: (obj) => { sent = obj; } });
+                out.innerHTML = '<div style="margin-bottom:8px;"><span class="status-badge status-ok">Status: 200 OK</span></div>'
+                  + '<pre style="background:#FFFFFF;border:1.5px solid var(--border-soft);border-radius:12px;padding:12px;font-family:var(--font-mono);font-size:0.8rem;overflow:auto;">'
+                  + escapeHtml(JSON.stringify(sent !== undefined ? sent : {}, null, 2)) + '</pre>';
+              } else {
+                out.innerHTML = '<span class="status-badge status-err">404 Not Found</span> <span style="font-size:0.82rem;">No route found for <code>/api/hello</code> yet.</span>';
+              }
+            } catch (err) {
+              out.innerHTML = '<span class="status-badge status-err">500 Server Error</span> <span style="font-size:0.82rem;color:#BE123C;">' + escapeHtml(err.message) + '</span>';
+            }
+          };
+
+          document.getElementById('test-route-btn').addEventListener('click', runRoute);
+          if (/app\.get/i.test(code.js || '')) runRoute();
+          return;
+        }
+
+        // 4) SQL Database Table Simulator (Lessons 13 & 14)
+        if (lesson.previewMode === 'sql-select' || lesson.previewMode === 'sql-insert') {
+          const renderSqlTable = (rows, bannerHtml) => {
+            special.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">'
+              + '<span style="font-family:var(--font-heading);font-weight:700;">🗄️ Live Table: <code>orders</code></span>'
+              + '<button type="button" class="btn-primary" id="run-sql-btn" style="padding:7px 14px;font-size:0.82rem;">▶ Run SQL</button></div>'
+              + (bannerHtml || '')
+              + '<table class="sim-table"><thead><tr><th>id</th><th>customer</th><th>drink</th></tr></thead><tbody>'
+              + rows.map(r => '<tr><td>' + escapeHtml(r.id) + '</td><td>' + escapeHtml(r.customer) + '</td><td>' + escapeHtml(r.drink) + '</td></tr>').join('')
+              + '</tbody></table>';
+
+            document.getElementById('run-sql-btn').addEventListener('click', () => {
+              const q = (code.sql || '').trim();
+              const ins = q.match(/INSERT\s+INTO\s+orders(?:\s*\([^)]*\))?\s+VALUES\s*\(\s*(\d+)\s*,\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*\)/i);
+              if (ins) {
+                const newRow = { id: Number(ins[1]), customer: ins[2], drink: ins[3] };
+                if (!sqlRows.some(r => r.id === newRow.id && r.customer === newRow.customer && r.drink === newRow.drink)) {
+                  sqlRows.push(newRow);
+                }
+                renderSqlTable(sqlRows, '<div><span class="status-badge status-ok">1 row inserted! ✨</span></div>');
+                return;
+              }
+              if (/SELECT\s+[\w\s,*]+\s+FROM\s+orders/i.test(q)) {
+                const whereMatch = q.match(/WHERE\s+(\w+)\s*=\s*['"]([^'"]+)['"]/i);
+                const filtered = whereMatch
+                  ? sqlRows.filter(r => String(r[whereMatch[1].toLowerCase()] || '').toLowerCase() === whereMatch[2].toLowerCase())
+                  : sqlRows;
+                renderSqlTable(filtered, '<div><span class="status-badge status-ok">Returned ' + filtered.length + ' rows</span></div>');
+                return;
+              }
+              renderSqlTable(sqlRows, '<div><span class="status-badge status-err">Try SELECT * FROM orders; or INSERT INTO orders VALUES (...)</span></div>');
+            });
+          };
+          renderSqlTable(sqlRows, '');
+          return;
+        }
+
+        // 5) Login Validator Tester (Lesson 15)
+        if (lesson.previewMode === 'auth-login') {
+          special.innerHTML = '<div style="font-family:var(--font-heading);font-weight:700;">🔐 Live Login Tester</div>'
+            + '<div style="background:#FFFFFF;border:2px solid var(--border-soft);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;">'
+            + '<input type="email" id="test-email" class="input-field" value="bestie@peachy.dev" placeholder="Email address" />'
+            + '<input type="password" id="test-pass" class="input-field" value="strawberry123" placeholder="Password (6+ chars)" />'
+            + '<button type="button" class="btn-primary" id="run-auth-btn">Test checkLogin()</button>'
+            + '<div id="auth-result" style="font-size:0.86rem;font-weight:700;"></div></div>';
+
+          document.getElementById('run-auth-btn').addEventListener('click', () => {
+            const email = document.getElementById('test-email').value;
+            const pass = document.getElementById('test-pass').value;
+            const resEl = document.getElementById('auth-result');
+            try {
+              const fn = new Function(code.js + '\nreturn checkLogin;');
+              const ok = fn()(email, pass);
+              resEl.innerHTML = ok
+                ? '<span class="status-badge status-ok">Access Granted! Welcome in ✨</span>'
+                : '<span class="status-badge status-err">Access Denied — Check email "@" &amp; 6+ char password</span>';
+            } catch (err) {
+              resEl.innerHTML = '<span class="status-badge status-err">' + escapeHtml(err.message) + '</span>';
+            }
+          });
+          return;
+        }
+
+        // 6) Google Search SEO Preview (Lesson 16)
+        if (lesson.previewMode === 'seo-google') {
+          const html = code.html || '';
+          const titleM = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+          const title = (titleM && titleM[1].trim()) || 'Untitled Page';
+          const desc = extractMetaContent(html, 'name', 'description') || 'Add a <meta name="description"> tag to write your Google preview summary!';
+          special.innerHTML = '<div style="font-family:var(--font-heading);font-weight:700;">🔍 Live Google Search Preview</div>'
+            + '<div style="background:#FFFFFF;border:2px solid var(--border-soft);border-radius:16px;padding:16px;">'
+            + '<div style="font-size:0.76rem;color:#059669;margin-bottom:3px;">https://peachy-boutique.github.io</div>'
+            + '<div style="font-size:1.12rem;color:#1D4ED8;font-weight:700;margin-bottom:4px;">' + escapeHtml(title) + '</div>'
+            + '<div style="font-size:0.86rem;color:#4B5563;line-height:1.45;">' + escapeHtml(desc) + '</div></div>';
+          return;
+        }
+
+        // 7) Social Media Open Graph Share Card Preview (Lesson 17)
+        if (lesson.previewMode === 'seo-social') {
+          const html = code.html || '';
+          const ogT = extractMetaContent(html, 'property', 'og:title') || 'Your Social Share Headline';
+          const ogD = extractMetaContent(html, 'property', 'og:description') || 'Add og:description to show a cute subtitle on Instagram & WhatsApp!';
+          special.innerHTML = '<div style="font-family:var(--font-heading);font-weight:700;">💬 Live WhatsApp / Instagram DM Share Card</div>'
+            + '<div style="background:#FFFFFF;border:2px solid var(--pink-light);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-card);">'
+            + '<div style="height:110px;background:linear-gradient(135deg,#FBCFE8,#FED7AA,#E9D5FF);display:flex;align-items:center;justify-content:center;font-size:2.4rem;">🌸✨🍓</div>'
+            + '<div style="padding:14px;">'
+            + '<div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);font-weight:700;">YOURNAME.GITHUB.IO</div>'
+            + '<div style="font-family:var(--font-heading);font-weight:700;font-size:1.05rem;margin:3px 0;">' + escapeHtml(ogT) + '</div>'
+            + '<div style="font-size:0.84rem;color:var(--ink-muted);line-height:1.4;">' + escapeHtml(ogD) + '</div>'
+            + '</div></div>';
+        }
+      }
+
+      /* =====================================================================
+         11. COURSE MAP RENDERING
+         ===================================================================== */
+      function renderCourseMap() {
+        const total = LESSONS.length;
+        const done = state.completedLessons.length;
+        const pct = Math.round((done / total) * 100);
+        document.getElementById('map-progress-text').textContent = done + ' / ' + total + ' Lessons (' + pct + '%)';
+        document.getElementById('map-progress-bar').style.width = pct + '%';
+
+        const grid = document.getElementById('course-map-grid');
+        grid.innerHTML = '';
+
+        MODULES.forEach(mod => {
+          const modLessons = LESSONS.filter(l => l.moduleId === mod.id);
+          const modDone = modLessons.filter(l => state.completedLessons.includes(l.id)).length;
+          const card = document.createElement('div');
+          card.className = 'module-card';
+
+          const head = document.createElement('div');
+          head.className = 'module-card-head';
+          head.innerHTML = '<div style="display:flex;align-items:center;gap:12px;">'
+            + '<div class="module-icon" style="background:' + mod.bg + ';">' + mod.icon + '</div>'
+            + '<div><div style="font-family:var(--font-heading);font-weight:700;font-size:1.04rem;">Module ' + mod.id + ': ' + escapeHtml(mod.title) + '</div>'
+            + '<div style="font-size:0.8rem;color:var(--ink-muted);">' + escapeHtml(mod.subtitle) + '</div></div></div>'
+            + '<span class="module-chip">' + modDone + '/' + modLessons.length + '</span>';
+
+          const list = document.createElement('div');
+          list.className = 'module-lesson-list';
+
+          modLessons.forEach(lesson => {
+            const isDone = state.completedLessons.includes(lesson.id);
+            const isCurr = state.currentLessonId === lesson.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'map-lesson-btn' + (isDone ? ' completed' : '') + (isCurr ? ' current' : '');
+            btn.innerHTML = '<span>' + (isDone ? '✅ ' : '🌸 ') + lesson.id + '. ' + escapeHtml(lesson.title) + '</span>'
+              + '<span style="font-size:0.74rem;color:var(--ink-muted);">+' + lesson.xp + ' XP</span>';
+            btn.addEventListener('click', () => {
+              loadLesson(lesson.id);
+              switchView('learn');
+            });
+            list.appendChild(btn);
+          });
+
+          card.appendChild(head);
+          card.appendChild(list);
+          grid.appendChild(card);
+        });
+      }
+
+      /* =====================================================================
+         12. FREE SANDBOX & HTML DOWNLOAD
+         ===================================================================== */
+      function loadSandboxEditor() {
+        const ta = document.getElementById('sandbox-code-input');
+        ta.value = state.sandboxCode[state.sandboxTab] || '';
+        updateLineNumbers(ta, document.getElementById('sandbox-line-numbers'));
+        document.querySelectorAll('#sandbox-tabs .editor-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-stab') === state.sandboxTab);
+        });
+      }
+
+      function renderSandboxPreview() {
+        const iframe = document.getElementById('sandbox-preview-iframe');
+        iframe.srcdoc = buildPreviewSrcdoc(state.sandboxCode.html, state.sandboxCode.css, state.sandboxCode.js);
+      }
+
+      function downloadSandbox() {
+        const safeJs = escapeScriptClose(state.sandboxCode.js);
+        const safeCss = String(state.sandboxCode.css || '').replace(/<\/style/gi, '<\\/style');
+        const openScript = '<' + 'script>';
+        const closeScript = '<' + '/script>';
+        const htmlDoc = [
+          '<!DOCTYPE html>',
+          '<html lang="en">',
+          '<head>',
+          '  <meta charset="UTF-8" />',
+          '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+          '  <title>My PeachyCode Website</title>',
+          '  <style>',
+          safeCss,
+          '  </style>',
+          '</head>',
+          '<body>',
+          state.sandboxCode.html || '',
+          '  ' + openScript,
+          safeJs,
+          '  ' + closeScript,
+          '</body>',
+          '</html>'
+        ].join('\n');
+
+        const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Downloaded index.html!', 'Upload this file to GitHub Pages to go live!', '🚀');
+      }
+
+      /* =====================================================================
+         13. MODALS: STICKER BOOK, CHEAT SHEET & SAVE/SYNC
+         ===================================================================== */
+      function openModal(id) {
+        if (id === 'stickers-modal') renderStickersModal();
+        if (id === 'cheat-modal') renderCheatSheetModal();
+        if (id === 'save-modal') {
+          document.getElementById('learner-name-input').value = state.learnerName || '';
+          document.getElementById('paste-progress-input').value = '';
+          resetConfirmButtons(false);
+        }
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function renderStickersModal() {
+        const unlocked = getUnlockedModuleIds();
+        const unlockedKeys = new Set(['welcome', ...unlocked.map(String)]);
+        if (!unlockedKeys.has(String(selectedStampKey))) {
+          selectedStampKey = 'welcome';
+        }
+
+        const grid = document.getElementById('stickers-grid');
+        grid.innerHTML = '';
+
+        // 1) Free Welcome Bonus Sticker (always unlocked so beginners can play immediately!)
+        const welcomeCard = document.createElement('div');
+        welcomeCard.className = 'sticker-card unlocked' + (selectedStampKey === 'welcome' ? ' selected-stamp' : '');
+        welcomeCard.innerHTML = '<div class="sticker-art-wrap">' + STICKER_SVGS.welcome + '</div>'
+          + '<div style="font-family:var(--font-heading);font-weight:700;font-size:0.92rem;">Peachy Bestie</div>'
+          + '<div style="font-size:0.74rem;color:#059669;font-weight:700;">🎁 Free Starter Sticker!</div>';
+
+        const wActions = document.createElement('div');
+        wActions.className = 'sticker-actions';
+
+        const wWear = document.createElement('button');
+        wWear.type = 'button';
+        wWear.className = 'sticker-mini-btn' + (state.equippedSticker === 'welcome' ? ' active' : '');
+        wWear.textContent = state.equippedSticker === 'welcome' ? '👑 Wearing' : '👑 Wear';
+        wWear.addEventListener('click', () => {
+          state.equippedSticker = state.equippedSticker === 'welcome' ? '' : 'welcome';
+          saveState();
+          updateHeader();
+          renderStickersModal();
+          playChime('tap');
+          showToast(state.equippedSticker ? 'Sticker Equipped!' : 'Sticker Removed', state.equippedSticker ? 'Peachy Bestie is now on your header!' : 'Cleared header sticker.', '🎀');
+        });
+
+        const wStamp = document.createElement('button');
+        wStamp.type = 'button';
+        wStamp.className = 'sticker-mini-btn' + (selectedStampKey === 'welcome' ? ' active' : '');
+        wStamp.textContent = selectedStampKey === 'welcome' ? '📌 Stamping' : '📌 Stamp';
+        wStamp.addEventListener('click', () => {
+          selectedStampKey = 'welcome';
+          renderStickersModal();
+          playChime('tap');
+        });
+
+        wActions.appendChild(wWear);
+        wActions.appendChild(wStamp);
+        welcomeCard.appendChild(wActions);
+        grid.appendChild(welcomeCard);
+
+        // 2) All 6 Full-Stack Module Stickers
+        MODULES.forEach(mod => {
+          const modKey = String(mod.id);
+          const isUnlocked = unlocked.includes(mod.id);
+          const modLessons = LESSONS.filter(l => l.moduleId === mod.id);
+          const modDone = modLessons.filter(l => state.completedLessons.includes(l.id)).length;
+          const nextTodo = modLessons.find(l => !state.completedLessons.includes(l.id)) || modLessons[0];
+
+          const card = document.createElement('div');
+          card.className = 'sticker-card ' + (isUnlocked ? 'unlocked' : 'locked') + (isUnlocked && selectedStampKey === modKey ? ' selected-stamp' : '');
+
+          const dotsHtml = '<div class="sticker-dots" aria-label="' + modDone + ' of ' + modLessons.length + ' lessons completed">'
+            + modLessons.map(l => '<span class="sticker-dot' + (state.completedLessons.includes(l.id) ? ' done' : '') + '"></span>').join('')
+            + '</div>';
+
+          card.innerHTML = '<div class="sticker-art-wrap">' + STICKER_SVGS[mod.id] + '</div>'
+            + '<div style="font-family:var(--font-heading);font-weight:700;font-size:0.92rem;">' + escapeHtml(mod.stickerName) + '</div>'
+            + dotsHtml
+            + '<div style="font-size:0.74rem;color:' + (isUnlocked ? '#059669' : 'var(--ink-muted)') + ';font-weight:700;">'
+            + (isUnlocked ? '✨ Unlocked!' : 'Module ' + mod.id + ' (' + modDone + '/' + modLessons.length + ')')
+            + '</div>';
+
+          const actions = document.createElement('div');
+          actions.className = 'sticker-actions';
+
+          if (isUnlocked) {
+            const wearBtn = document.createElement('button');
+            wearBtn.type = 'button';
+            wearBtn.className = 'sticker-mini-btn' + (state.equippedSticker === modKey ? ' active' : '');
+            wearBtn.textContent = state.equippedSticker === modKey ? '👑 Wearing' : '👑 Wear';
+            wearBtn.addEventListener('click', () => {
+              state.equippedSticker = state.equippedSticker === modKey ? '' : modKey;
+              saveState();
+              updateHeader();
+              renderStickersModal();
+              playChime('tap');
+              showToast(state.equippedSticker ? 'Sticker Equipped!' : 'Sticker Removed', state.equippedSticker ? mod.stickerName + ' is now on your header!' : 'Cleared header sticker.', mod.icon);
+            });
+
+            const stampBtn = document.createElement('button');
+            stampBtn.type = 'button';
+            stampBtn.className = 'sticker-mini-btn' + (selectedStampKey === modKey ? ' active' : '');
+            stampBtn.textContent = selectedStampKey === modKey ? '📌 Stamping' : '📌 Stamp';
+            stampBtn.addEventListener('click', () => {
+              selectedStampKey = modKey;
+              renderStickersModal();
+              playChime('tap');
+            });
+
+            actions.appendChild(wearBtn);
+            actions.appendChild(stampBtn);
+          } else {
+            const goBtn = document.createElement('button');
+            goBtn.type = 'button';
+            goBtn.className = 'sticker-mini-btn';
+            goBtn.textContent = 'Lesson ' + nextTodo.id + ' →';
+            goBtn.addEventListener('click', () => {
+              closeModal('stickers-modal');
+              loadLesson(nextTodo.id);
+              switchView('learn');
+              showToast('Let us earn ' + mod.stickerName + '!', 'Finish Module ' + mod.id + ' lessons to unlock this sticker!', mod.icon);
+            });
+            actions.appendChild(goBtn);
+          }
+
+          card.appendChild(actions);
+          grid.appendChild(card);
+        });
+
+        renderStickerBoard();
+      }
+
+      function renderStickerBoard() {
+        const board = document.getElementById('sticker-board');
+        const label = document.getElementById('selected-stamp-label');
+        if (!board) return;
+
+        const modMatch = MODULES.find(m => String(m.id) === String(selectedStampKey));
+        const stampTitle = modMatch ? modMatch.stickerName : 'Peachy Bestie';
+        if (label) {
+          label.textContent = 'Selected stamp: "' + stampTitle + '" — click anywhere on the notebook to place it (click a placed sticker to peel it off)!';
+        }
+
+        board.innerHTML = '';
+        if (!state.placedStickers || state.placedStickers.length === 0) {
+          const ph = document.createElement('div');
+          ph.className = 'sticker-board-placeholder';
+          ph.textContent = '✨ Tap anywhere on your dotted notebook to stamp "' + stampTitle + '"!';
+          board.appendChild(ph);
+          return;
+        }
+
+        state.placedStickers.forEach((st, idx) => {
+          const item = document.createElement('div');
+          item.className = 'placed-sticker';
+          item.style.left = st.x + '%';
+          item.style.top = st.y + '%';
+          item.style.transform = 'rotate(' + st.rot + 'deg)';
+          item.title = 'Click to peel off';
+          item.innerHTML = (STICKER_SVGS[st.key] || STICKER_SVGS.welcome).replace(/width="64" height="64"/, 'width="56" height="56"');
+          item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.placedStickers.splice(idx, 1);
+            saveState();
+            renderStickerBoard();
+            playChime('tap');
+          });
+          board.appendChild(item);
+        });
+      }
+
+      function renderCheatSheetModal() {
+        const body = document.getElementById('cheat-sheet-body');
+        body.innerHTML = '';
+        CHEAT_SHEET.forEach(sec => {
+          const box = document.createElement('div');
+          box.className = 'cheat-section';
+          const h4 = document.createElement('h4');
+          h4.textContent = sec.category;
+          box.appendChild(h4);
+
+          sec.items.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'cheat-item';
+            const left = document.createElement('div');
+            left.innerHTML = '<div style="font-size:0.82rem;font-weight:700;margin-bottom:3px;">' + escapeHtml(item.desc) + '</div>'
+              + '<code class="cheat-code">' + escapeHtml(item.code) + '</code>';
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'btn-secondary';
+            copyBtn.style.padding = '5px 10px';
+            copyBtn.style.fontSize = '0.75rem';
+            copyBtn.textContent = 'Copy';
+            copyBtn.addEventListener('click', () => {
+              copyToClipboard(item.code);
+              showToast('Copied!', item.desc + ' copied to clipboard.', '📋');
+            });
+            row.appendChild(left);
+            row.appendChild(copyBtn);
+            box.appendChild(row);
+          });
+          body.appendChild(box);
+        });
+      }
+
+      function resetConfirmButtons(asking) {
+        document.getElementById('ask-reset-all-btn').style.display = asking ? 'none' : 'inline-flex';
+        document.getElementById('confirm-reset-all-btn').style.display = asking ? 'inline-flex' : 'none';
+        document.getElementById('cancel-reset-all-btn').style.display = asking ? 'inline-flex' : 'none';
+      }
+
+      /* =====================================================================
+         14. EVENT LISTENERS & INITIALIZATION
+         ===================================================================== */
+      function bindEvents() {
+        // Primary Navigation
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+          btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+        });
+
+        // Header Modal Buttons
+        document.getElementById('open-stickers-btn').addEventListener('click', () => openModal('stickers-modal'));
+        document.getElementById('equipped-sticker-slot').addEventListener('click', () => openModal('stickers-modal'));
+        document.getElementById('open-cheat-btn').addEventListener('click', () => openModal('cheat-modal'));
+        document.getElementById('open-save-btn').addEventListener('click', () => openModal('save-modal'));
+
+        // Interactive Sticker Notebook Board
+        document.getElementById('sticker-board').addEventListener('click', (e) => {
+          const board = e.currentTarget;
+          const rect = board.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const xPct = Math.max(7, Math.min(93, ((e.clientX - rect.left) / rect.width) * 100));
+          const yPct = Math.max(16, Math.min(84, ((e.clientY - rect.top) / rect.height) * 100));
+          const rot = Math.round((Math.random() - 0.5) * 28);
+          if (state.placedStickers.length >= 30) {
+            state.placedStickers.shift();
+          }
+          state.placedStickers.push({ key: String(selectedStampKey), x: xPct, y: yPct, rot: rot });
+          saveState();
+          renderStickerBoard();
+          playChime('tap');
+        });
+        document.getElementById('clear-sticker-board-btn').addEventListener('click', () => {
+          state.placedStickers = [];
+          saveState();
+          renderStickerBoard();
+          showToast('Notebook Cleared!', 'Ready for a fresh sticker layout!', '📓');
+        });
+
+        document.getElementById('toggle-sound-btn').addEventListener('click', () => {
+          state.soundOn = !state.soundOn;
+          saveState();
+          updateHeader();
+          if (state.soundOn) playChime('tap');
+        });
+
+        // Modal Close Buttons, Backdrop Click & Escape Key
+        document.querySelectorAll('.modal-close').forEach(btn => {
+          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
+        });
+        document.querySelectorAll('.modal-backdrop').forEach(bg => {
+          bg.addEventListener('click', (e) => {
+            if (e.target === bg) closeModal(bg.id);
+          });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          }
+        });
+
+        // Lesson Navigation
+        document.getElementById('prev-lesson-btn').addEventListener('click', () => {
+          if (state.currentLessonId > 1) loadLesson(state.currentLessonId - 1);
+        });
+        document.getElementById('next-lesson-btn').addEventListener('click', () => {
+          if (state.currentLessonId < LESSONS.length) loadLesson(state.currentLessonId + 1);
+        });
+        document.getElementById('banner-next-btn').addEventListener('click', () => {
+          if (state.currentLessonId < LESSONS.length) {
+            loadLesson(state.currentLessonId + 1);
+          } else {
+            switchView('sandbox');
+          }
+        });
+        document.getElementById('lesson-dropdown').addEventListener('change', (e) => {
+          loadLesson(Number(e.target.value));
+        });
+
+        // Lesson Code Editor
+        const lessonTa = document.getElementById('lesson-code-input');
+        const lessonGutter = document.getElementById('lesson-line-numbers');
+        lessonTa.addEventListener('input', onLessonCodeChange);
+        lessonTa.addEventListener('scroll', () => { lessonGutter.scrollTop = lessonTa.scrollTop; });
+        lessonTa.addEventListener('keydown', (e) => {
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = lessonTa.selectionStart;
+            const end = lessonTa.selectionEnd;
+            lessonTa.value = lessonTa.value.substring(0, start) + '  ' + lessonTa.value.substring(end);
+            lessonTa.selectionStart = lessonTa.selectionEnd = start + 2;
+            onLessonCodeChange();
+          }
+        });
+
+        // Lesson Helper Buttons
+        document.getElementById('refresh-preview-btn').addEventListener('click', () => {
+          evaluateLesson(true);
+          renderLessonPreview();
+        });
+        document.getElementById('hint-btn').addEventListener('click', () => {
+          document.getElementById('lesson-hint-box').classList.toggle('visible');
+        });
+        document.getElementById('solution-btn').addEventListener('click', () => {
+          const lesson = getLesson(state.currentLessonId);
+          const code = getLessonCode(lesson);
+          Object.keys(lesson.solution).forEach(k => {
+            code[k] = lesson.solution[k];
+          });
+          loadLessonEditor();
+          saveState();
+          evaluateLesson(true);
+          renderLessonPreview();
+          showToast('Solution Loaded!', 'Look over how it works and try tweaking it!', '🪄');
+        });
+        document.getElementById('reset-lesson-btn').addEventListener('click', () => {
+          const lesson = getLesson(state.currentLessonId);
+          state.userCode[lesson.id] = {
+            html: lesson.starter.html || '',
+            css: lesson.starter.css || '',
+            js: lesson.starter.js || '',
+            json: lesson.starter.json || '',
+            sql: lesson.starter.sql || ''
+          };
+          if (lesson.id === 13 || lesson.id === 14) {
+            sqlRows = DEFAULT_SQL_ROWS.map(r => ({ ...r }));
+          }
+          loadLessonEditor();
+          saveState();
+          evaluateLesson(false);
+          renderLessonPreview();
+          showToast('Lesson Reset', 'Starter code restored cleanly.', '↺');
+        });
+
+        // Sandbox Controls
+        document.querySelectorAll('#sandbox-tabs .editor-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.sandboxTab = btn.getAttribute('data-stab');
+            loadSandboxEditor();
+          });
+        });
+
+        const sandboxTa = document.getElementById('sandbox-code-input');
+        const sandboxGutter = document.getElementById('sandbox-line-numbers');
+        sandboxTa.addEventListener('input', () => {
+          state.sandboxCode[state.sandboxTab] = sandboxTa.value;
+          updateLineNumbers(sandboxTa, sandboxGutter);
+          saveState();
+          renderSandboxPreview();
+        });
+        sandboxTa.addEventListener('scroll', () => { sandboxGutter.scrollTop = sandboxTa.scrollTop; });
+        sandboxTa.addEventListener('keydown', (e) => {
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = sandboxTa.selectionStart;
+            const end = sandboxTa.selectionEnd;
+            sandboxTa.value = sandboxTa.value.substring(0, start) + '  ' + sandboxTa.value.substring(end);
+            sandboxTa.selectionStart = sandboxTa.selectionEnd = start + 2;
+            state.sandboxCode[state.sandboxTab] = sandboxTa.value;
+            updateLineNumbers(sandboxTa, sandboxGutter);
+            saveState();
+            renderSandboxPreview();
+          }
+        });
+
+        document.getElementById('load-template-btn').addEventListener('click', () => {
+          const key = document.getElementById('sandbox-template-select').value;
+          if (SANDBOX_TEMPLATES[key]) {
+            state.sandboxCode = { ...SANDBOX_TEMPLATES[key] };
+            saveState();
+            loadSandboxEditor();
+            renderSandboxPreview();
+            showToast('Template Loaded!', 'Customize anything you like!', '🎨');
+          }
+        });
+        document.getElementById('refresh-sandbox-btn').addEventListener('click', renderSandboxPreview);
+        document.getElementById('download-sandbox-btn').addEventListener('click', downloadSandbox);
+
+        // Save & Sync Modal Controls
+        document.getElementById('save-name-btn').addEventListener('click', () => {
+          state.learnerName = document.getElementById('learner-name-input').value.trim().slice(0, 36);
+          saveState();
+          updateHeader();
+          showToast('Saved!', state.learnerName ? 'Hi ' + state.learnerName + '!' : 'Nickname cleared.', '🌷');
+        });
+        document.getElementById('copy-progress-code-btn').addEventListener('click', () => {
+          try {
+            const encoded = utf8ToBase64(JSON.stringify(state));
+            copyToClipboard(encoded);
+            showToast('Progress Code Copied!', 'Paste it on any other device to sync.', '📋');
+          } catch (e) {
+            showToast('Oops!', 'Could not generate progress code.', '⚠️');
+          }
+        });
+        document.getElementById('restore-progress-btn').addEventListener('click', () => {
+          const val = document.getElementById('paste-progress-input').value.trim();
+          if (!val) return;
+          try {
+            const decoded = JSON.parse(base64ToUtf8(val));
+            if (!decoded || typeof decoded !== 'object' || Array.isArray(decoded)) {
+              throw new Error('Invalid format');
+            }
+            const validIds = new Set(LESSONS.map(l => l.id));
+            const safeLessonId = Number(decoded.currentLessonId);
+            state = {
+              ...state,
+              learnerName: typeof decoded.learnerName === 'string' ? decoded.learnerName.slice(0, 36) : '',
+              currentLessonId: validIds.has(safeLessonId) ? safeLessonId : 1,
+              completedLessons: Array.isArray(decoded.completedLessons)
+                ? [...new Set(decoded.completedLessons.map(id => Number(id)).filter(id => validIds.has(id)))]
+                : [],
+              xp: typeof decoded.xp === 'number' && decoded.xp >= 0 ? decoded.xp : 0,
+              equippedSticker: decoded.equippedSticker === '' || STICKER_SVGS[decoded.equippedSticker] ? String(decoded.equippedSticker) : 'welcome',
+              placedStickers: Array.isArray(decoded.placedStickers)
+                ? decoded.placedStickers
+                    .filter(s => s && STICKER_SVGS[s.key] && typeof s.x === 'number' && typeof s.y === 'number')
+                    .slice(0, 30)
+                    .map(s => ({ key: String(s.key), x: Math.max(5, Math.min(95, s.x)), y: Math.max(10, Math.min(90, s.y)), rot: Number(s.rot) || 0 }))
+                : [],
+              userCode: decoded.userCode && typeof decoded.userCode === 'object' ? decoded.userCode : {},
+              sandboxCode: decoded.sandboxCode && typeof decoded.sandboxCode === 'object'
+                ? {
+                    html: String(decoded.sandboxCode.html || ''),
+                    css: String(decoded.sandboxCode.css || ''),
+                    js: String(decoded.sandboxCode.js || '')
+                  }
+                : { ...SANDBOX_TEMPLATES.bio }
+            };
+            saveState();
+            updateHeader();
+            loadLesson(state.currentLessonId);
+            switchView(['learn', 'map', 'sandbox'].includes(decoded.view) ? decoded.view : 'learn');
+            closeModal('save-modal');
+            showToast('Progress Restored!', 'All your XP & stickers are back!', '✨');
+          } catch (e) {
+            showToast('Invalid Code', 'Please make sure you copied the full Progress Code.', '⚠️');
+          }
+        });
+
+        document.getElementById('ask-reset-all-btn').addEventListener('click', () => resetConfirmButtons(true));
+        document.getElementById('cancel-reset-all-btn').addEventListener('click', () => resetConfirmButtons(false));
+        document.getElementById('confirm-reset-all-btn').addEventListener('click', () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          sqlRows = DEFAULT_SQL_ROWS.map(r => ({ ...r }));
+          state = {
+            learnerName: '',
+            view: 'learn',
+            currentLessonId: 1,
+            activeTab: 'html',
+            sandboxTab: 'html',
+            completedLessons: [],
+            xp: 0,
+            soundOn: true,
+            equippedSticker: 'welcome',
+            placedStickers: [],
+            userCode: {},
+            sandboxCode: { ...SANDBOX_TEMPLATES.bio }
+          };
+          saveState();
+          updateHeader();
+          loadLesson(1);
+          switchView('learn');
+          closeModal('save-modal');
+          showToast('Fresh Start!', 'All progress has been reset.', '🌸');
+        });
+      }
+
+      function init() {
+        loadState();
+        bindEvents();
+        updateHeader();
+        loadLesson(state.currentLessonId);
+        switchView(state.view);
+      }
+
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
