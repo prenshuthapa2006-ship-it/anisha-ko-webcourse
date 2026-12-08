@@ -2585,6 +2585,34 @@
         }
       }
 
+      function switchView(viewName) {
+        const safeView = ['learn', 'map', 'sandbox'].includes(viewName) ? viewName : 'learn';
+        state.view = safeView;
+        saveState();
+
+        document.querySelectorAll('.nav-pill').forEach(btn => {
+          const isActive = btn.getAttribute('data-view') === safeView;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-current', isActive ? 'page' : 'false');
+        });
+
+        document.querySelectorAll('.view-section').forEach(sec => {
+          sec.classList.toggle('active', sec.id === 'view-' + safeView);
+        });
+
+        if (safeView === 'map') {
+          renderCourseMap();
+        } else if (safeView === 'sandbox') {
+          loadSandboxEditor();
+          renderSandboxPreview();
+        } else if (safeView === 'learn') {
+          updateLineNumbers(
+            document.getElementById('lesson-code-input'),
+            document.getElementById('lesson-line-numbers')
+          );
+        }
+      }
+
       /* =====================================================================
          9. LEARN WORKSPACE RENDERING & LIVE VALIDATION
          ===================================================================== */
@@ -3560,6 +3588,9 @@
         bindEvents();
         updateHeader();
         loadLesson(state.currentLessonId);
+        renderCourseMap();
+        loadSandboxEditor();
+        renderSandboxPreview();
         switchView(state.view);
       }
 
